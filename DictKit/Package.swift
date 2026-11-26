@@ -16,5 +16,9 @@ let package = Package(
             dependencies: [.product(name: "ZIPFoundation", package: "ZIPFoundation")],
             linkerSettings: [.linkedLibrary("z")]
         ),
+        .testTarget(
+            name: "DictKitTests",
+            dependencies: ["DictKit", .product(name: "ZIPFoundation", package: "ZIPFoundation")]
+        ),
     ]
 )
