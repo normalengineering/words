@@ -41,15 +41,20 @@ struct ByteReader {
         return String(decoding: UnsafeRawBufferPointer(rebasing: bytes[start ..< end]), as: UTF8.self)
     }
 
-    /// Reads a NUL-terminated string, or to the end of the data when there is no terminator.
-    mutating func readStringToTerminatorOrEnd() -> String {
+    /// Reads bytes up to a NUL terminator (skipping it), or to the end of the data if none exists.
+    mutating func readBytesToTerminatorOrEnd() -> Data {
         let start = position
         var end = start
         while end < bytes.count, bytes[end] != 0 {
             end += 1
         }
         position = min(end + 1, bytes.count)
-        return String(decoding: UnsafeRawBufferPointer(rebasing: bytes[start ..< end]), as: UTF8.self)
+        return Data(UnsafeRawBufferPointer(rebasing: bytes[start ..< end]))
+    }
+
+    /// Reads a NUL-terminated string, or to the end of the data when there is no terminator.
+    mutating func readStringToTerminatorOrEnd() -> String {
+        String(decoding: readBytesToTerminatorOrEnd(), as: UTF8.self)
     }
 
     mutating func readBytes(_ count: Int) throws -> Data {
