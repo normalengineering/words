@@ -5,14 +5,16 @@ import zlib
 enum Gzip {
     static let magic: [UInt8] = [0x1F, 0x8B]
 
-    /// Decompresses a gzip file (including multi-member files) into `destination`.
+    /// Decompresses a gzip file (including multi-member files) into `destination`, returning the
+    /// number of bytes written.
+    @discardableResult
     static func decompress(
         file source: URL,
         to destination: URL,
         limit: UInt64 = ArchiveLimits.maxExtractedBytes,
         chunkSize: Int = 256 * 1024
-    ) throws {
-        let input = try FileHandle(forReadingFrom: source)
+    ) throws -> UInt64 {
+        let input = try FileHandle.openReadingNoFollow(at: source)
         defer { try? input.close() }
         FileManager.default.createFile(atPath: destination.path, contents: nil)
         let output = try FileHandle(forWritingTo: destination)
@@ -74,6 +76,7 @@ enum Gzip {
         guard atMemberEnd else { throw DictKitError.decompressionFailed("truncated stream") }
         if Task.isCancelled { throw DictKitError.cancelled }
         succeeded = true
+        return written
     }
 
     /// Decompresses a gzip payload held in memory.

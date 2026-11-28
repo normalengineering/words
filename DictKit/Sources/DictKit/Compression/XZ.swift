@@ -5,8 +5,9 @@ import Foundation
 enum XZ {
     static let magic: [UInt8] = [0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]
 
-    static func decompress(file source: URL, to destination: URL, limit: UInt64 = ArchiveLimits.maxExtractedBytes) throws {
-        let input = try FileHandle(forReadingFrom: source)
+    @discardableResult
+    static func decompress(file source: URL, to destination: URL, limit: UInt64 = ArchiveLimits.maxExtractedBytes) throws -> UInt64 {
+        let input = try FileHandle.openReadingNoFollow(at: source)
         defer { try? input.close() }
         FileManager.default.createFile(atPath: destination.path, contents: nil)
         let output = try FileHandle(forWritingTo: destination)
@@ -64,7 +65,7 @@ enum XZ {
                 }
                 if Task.isCancelled { throw DictKitError.cancelled }
                 succeeded = true
-                return
+                return written
             }
             if inputFinished { throw DictKitError.decompressionFailed("truncated xz stream") }
         }
