@@ -16,7 +16,16 @@ enum TarReader {
         into destination: URL,
         limit: UInt64 = ArchiveLimits.maxExtractedBytes
     ) throws {
-        let input = try FileHandle(forReadingFrom: source)
+        var budget = ExtractionBudget(bytes: limit)
+        try extract(source, into: destination, budget: &budget)
+    }
+
+    static func extract(
+        _ source: URL,
+        into destination: URL,
+        budget: inout ExtractionBudget
+    ) throws {
+        let input = try FileHandle.openReadingNoFollow(at: source)
         defer { try? input.close() }
         let fileLength = try input.seekToEnd()
         try input.seek(toOffset: 0)
@@ -25,8 +34,6 @@ enum TarReader {
         var pendingLongName: String?
         var pendingSize: UInt64?
         var hasPendingExtension = false
-        var total: UInt64 = 0
-        var count = 0
 
         while let block = try input.read(upToCount: blockSize), !block.isEmpty {
             guard block.count == blockSize else {
@@ -37,9 +44,8 @@ enum TarReader {
             guard hasValidChecksum(header) else {
                 throw DictKitError.malformed("invalid tar checksum")
             }
-            count += 1
             if Task.isCancelled { throw DictKitError.cancelled }
-            guard count <= ArchiveLimits.maxEntries else { throw DictKitError.archiveTooLarge }
+            try budget.consumeEntry()
 
             let type = header[156]
 
@@ -90,8 +96,7 @@ enum TarReader {
                 try skip(input, size: size, fileLength: fileLength)
             case UInt8(ascii: "0"), 0, UInt8(ascii: "7"):
                 let target = try ArchiveExtractor.safeDestination(for: name, in: destination)
-                guard size <= limit - total else { throw DictKitError.archiveTooLarge }
-                total += size
+                try budget.consumeBytes(size)
                 try fileManager.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try copy(input, size: size, fileLength: fileLength, to: target)
             case UInt8(ascii: "S"):
