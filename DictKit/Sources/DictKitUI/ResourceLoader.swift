@@ -83,9 +83,21 @@ enum ResourceLoader {
         defer { try? handle.close() }
         guard !Task.isCancelled else { return nil }
         do {
-            let data = try handle.read(upToCount: maxBytes + 1) ?? Data()
-            guard !Task.isCancelled, data.count <= maxBytes else { return nil }
-            return data
+            var data = Data()
+            data.reserveCapacity(min(size, maxBytes))
+            let chunkSize = 256 * 1024
+            while !Task.isCancelled {
+                let remaining = maxBytes - data.count
+                let toRead = remaining < chunkSize ? remaining + 1 : chunkSize
+                guard let chunk = try handle.read(upToCount: toRead), !chunk.isEmpty else {
+                    return Task.isCancelled ? nil : data
+                }
+                if chunk.count > remaining {
+                    return nil
+                }
+                data.append(chunk)
+            }
+            return nil
         } catch {
             return nil
         }

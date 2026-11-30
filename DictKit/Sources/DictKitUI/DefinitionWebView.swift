@@ -194,6 +194,8 @@
         private var budget = ResourceLoader.PageBudget()
         private var active: [ObjectIdentifier: Task<Void, Never>] = [:]
         private var pending: [PendingRequest] = []
+        /// Physical disk reads currently executing, including cancelled ones still unwinding.
+        private var runningReads = 0
         private var generation: UInt64 = 0
 
         init(library: DictionaryLibrary) {
@@ -227,23 +229,24 @@
             let id = ObjectIdentifier(task)
             pending.removeAll { $0.id == id }
             active.removeValue(forKey: id)?.cancel()
-            drain()
         }
 
         private func drain() {
-            while active.count < ResourceLoader.maxConcurrentLoads, !pending.isEmpty {
+            while runningReads < ResourceLoader.maxConcurrentLoads, !pending.isEmpty {
                 let request = pending.removeFirst()
                 let maxBytes = budget.maxReadBytes()
                 let expectedGeneration = generation
                 let mimeType = ResourceLoader.mimeType(for: request.file)
+                runningReads += 1
                 active[request.id] = Task(priority: .userInitiated) { [weak self] in
                     let data = await ResourceLoader.load(file: request.file, maxBytes: maxBytes)
-                    guard let self,
-                          self.generation == expectedGeneration,
-                          self.active.removeValue(forKey: request.id) != nil
-                    else { return }
+                    guard let self else { return }
+                    self.runningReads -= 1
                     defer { self.drain() }
-                    guard !Task.isCancelled else { return }
+                    guard self.generation == expectedGeneration,
+                          self.active.removeValue(forKey: request.id) != nil,
+                          !Task.isCancelled
+                    else { return }
                     guard let data, self.budget.consume(data.count) else {
                         request.task.didFailWithError(URLError(.fileDoesNotExist))
                         return

@@ -72,6 +72,13 @@ struct DictKitUITests {
         cancelled.cancel()
         #expect(await cancelled.value == nil)
 
+        // Multi-chunk reads honor exact maxBytes and reject files one byte over the cap.
+        let largePayload = Data(repeating: 0xAB, count: 300 * 1024)
+        let largeFile = resFolder.appending(path: "large.bin")
+        try largePayload.write(to: largeFile)
+        #expect(await ResourceLoader.load(file: largeFile, maxBytes: largePayload.count) == largePayload)
+        #expect(await ResourceLoader.load(file: largeFile, maxBytes: largePayload.count - 1) == nil)
+
         // Wrong scheme, missing host, traversal, or another dictionary ID fail resolution.
         #expect(ResourceLoader.resolve(url: try #require(URL(string: "https://\(dictionary.id.rawValue)/pic%201.png")), in: fixture.library) == nil)
         #expect(ResourceLoader.resolve(url: try #require(URL(string: "ndres:///pic%201.png")), in: fixture.library) == nil)
