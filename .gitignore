@@ -9,7 +9,7 @@ DerivedData/
 
 
 .DS_Store
-NormalDictionary.xcodeproj/xcshareddata/xcodecloud/*
+Words.xcodeproj/xcshareddata/xcodecloud/*
 
 # SwiftPM
 .build/
