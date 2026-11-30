@@ -6,6 +6,31 @@ import UniformTypeIdentifiers
 enum ResourceLoader {
     /// Caps individual dictionary resource loads so a malformed file cannot OOM the app or extension.
     static let maxResourceBytes = 32 * 1024 * 1024
+    /// Caps aggregate resource bytes admitted for a single rendered page load.
+    static let maxPageBytes = 64 * 1024 * 1024
+    /// Bounds concurrent disk reads per web view so peak in-flight memory stays within `maxPageBytes`.
+    static let maxConcurrentLoads = 2
+
+    /// Tracks remaining byte allowance across all resources loaded for a single page.
+    struct PageBudget: Sendable {
+        private(set) var remainingBytes: Int
+
+        init(limit: Int = ResourceLoader.maxPageBytes) {
+            remainingBytes = max(0, limit)
+        }
+
+        /// The maximum single-file read size currently permitted by both per-file and page budgets.
+        func maxReadBytes(perFileLimit: Int = ResourceLoader.maxResourceBytes) -> Int {
+            min(max(0, perFileLimit), remainingBytes)
+        }
+
+        /// Charges `bytes` against the page budget, returning `false` without mutating if it exceeds the remainder.
+        mutating func consume(_ bytes: Int) -> Bool {
+            guard bytes >= 0, bytes <= remainingBytes else { return false }
+            remainingBytes -= bytes
+            return true
+        }
+    }
 
     private static let fallbackMIMETypes: [String: String] = [
         "aac": "audio/aac",

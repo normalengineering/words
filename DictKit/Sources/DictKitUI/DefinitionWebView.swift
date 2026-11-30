@@ -75,6 +75,7 @@
             coordinator.resourceHandler.library = library
             applyInsets(to: webView.scrollView)
             guard coordinator.loadedHTML != html || libraryChanged else { return }
+            coordinator.resourceHandler.reset(library: library)
             coordinator.loadedHTML = html
             coordinator.reloadedHTML = nil
             webView.scrollView.contentOffset = CGPoint(x: 0, y: -webView.scrollView.contentInset.top)
@@ -149,6 +150,7 @@
             public func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
                 guard let loadedHTML, reloadedHTML != loadedHTML else { return }
                 reloadedHTML = loadedHTML
+                resourceHandler.reset(library: parent.library)
                 webView.loadHTMLString(loadedHTML, baseURL: nil)
             }
         }
@@ -177,14 +179,37 @@
         }
     }
 
-    /// Serves `ndres://<dictionary-id>/<path>` from that dictionary's `res/` folder.
+    /// Serves `ndres://<dictionary-id>/<path>` from that dictionary's `res/` folder with bounded
+    /// concurrency and a per-page byte budget.
     @MainActor
     final class ResourceSchemeHandler: NSObject, WKURLSchemeHandler {
+        private struct PendingRequest {
+            let id: ObjectIdentifier
+            let task: any WKURLSchemeTask
+            let url: URL
+            let file: URL
+        }
+
         var library: DictionaryLibrary
-        private var inFlight: [ObjectIdentifier: Task<Void, Never>] = [:]
+        private var budget = ResourceLoader.PageBudget()
+        private var active: [ObjectIdentifier: Task<Void, Never>] = [:]
+        private var pending: [PendingRequest] = []
+        private var generation: UInt64 = 0
 
         init(library: DictionaryLibrary) {
             self.library = library
+        }
+
+        /// Cancels in-flight reads and resets the page byte budget before loading a new page or library.
+        func reset(library: DictionaryLibrary) {
+            self.library = library
+            generation &+= 1
+            budget = ResourceLoader.PageBudget()
+            for task in active.values {
+                task.cancel()
+            }
+            active.removeAll()
+            pending.removeAll()
         }
 
         func webView(_: WKWebView, start task: any WKURLSchemeTask) {
@@ -194,23 +219,45 @@
                 task.didFailWithError(URLError(.fileDoesNotExist))
                 return
             }
-            let id = ObjectIdentifier(task)
-            let mimeType = ResourceLoader.mimeType(for: file)
-            inFlight[id] = Task(priority: .userInitiated) { [weak self] in
-                let data = await ResourceLoader.load(file: file)
-                guard let self, self.inFlight.removeValue(forKey: id) != nil, !Task.isCancelled else { return }
-                guard let data else {
-                    task.didFailWithError(URLError(.fileDoesNotExist))
-                    return
-                }
-                task.didReceive(URLResponse(url: url, mimeType: mimeType, expectedContentLength: data.count, textEncodingName: nil))
-                task.didReceive(data)
-                task.didFinish()
-            }
+            pending.append(PendingRequest(id: ObjectIdentifier(task), task: task, url: url, file: file))
+            drain()
         }
 
         func webView(_: WKWebView, stop task: any WKURLSchemeTask) {
-            inFlight.removeValue(forKey: ObjectIdentifier(task))?.cancel()
+            let id = ObjectIdentifier(task)
+            pending.removeAll { $0.id == id }
+            active.removeValue(forKey: id)?.cancel()
+            drain()
+        }
+
+        private func drain() {
+            while active.count < ResourceLoader.maxConcurrentLoads, !pending.isEmpty {
+                let request = pending.removeFirst()
+                let maxBytes = budget.maxReadBytes()
+                let expectedGeneration = generation
+                let mimeType = ResourceLoader.mimeType(for: request.file)
+                active[request.id] = Task(priority: .userInitiated) { [weak self] in
+                    let data = await ResourceLoader.load(file: request.file, maxBytes: maxBytes)
+                    guard let self,
+                          self.generation == expectedGeneration,
+                          self.active.removeValue(forKey: request.id) != nil
+                    else { return }
+                    defer { self.drain() }
+                    guard !Task.isCancelled else { return }
+                    guard let data, self.budget.consume(data.count) else {
+                        request.task.didFailWithError(URLError(.fileDoesNotExist))
+                        return
+                    }
+                    request.task.didReceive(URLResponse(
+                        url: request.url,
+                        mimeType: mimeType,
+                        expectedContentLength: data.count,
+                        textEncodingName: nil
+                    ))
+                    request.task.didReceive(data)
+                    request.task.didFinish()
+                }
+            }
         }
     }
 #endif

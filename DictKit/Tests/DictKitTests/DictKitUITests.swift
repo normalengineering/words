@@ -85,4 +85,33 @@ struct DictKitUITests {
         #expect(ResourceLoader.mimeType(for: URL(filePath: "/tmp/icon.svg")) == "image/svg+xml")
         #expect(ResourceLoader.mimeType(for: URL(filePath: "/tmp/data.unknownext")) == "application/octet-stream")
     }
+
+    @Test func resourceLoaderPageBudgetBoundsAggregateReads() {
+        var budget = ResourceLoader.PageBudget(limit: 100)
+        #expect(budget.maxReadBytes(perFileLimit: 60) == 60)
+        let first = budget.consume(60)
+        #expect(first)
+        #expect(budget.remainingBytes == 40)
+        #expect(budget.maxReadBytes(perFileLimit: 60) == 40)
+
+        // Over-budget or negative charges are rejected without altering the remaining budget.
+        let overBudget = budget.consume(41)
+        let negative = budget.consume(-1)
+        #expect(!overBudget)
+        #expect(!negative)
+        #expect(budget.remainingBytes == 40)
+
+        // Exact exhaustion leaves zero bytes; empty files remain chargeable while non-empty fail.
+        let exact = budget.consume(40)
+        #expect(exact)
+        #expect(budget.remainingBytes == 0)
+        let zero = budget.consume(0)
+        let afterExhaustion = budget.consume(1)
+        #expect(zero)
+        #expect(!afterExhaustion)
+
+        let negativeInit = ResourceLoader.PageBudget(limit: -5)
+        #expect(negativeInit.remainingBytes == 0)
+        #expect(negativeInit.maxReadBytes(perFileLimit: -1) == 0)
+    }
 }
