@@ -813,6 +813,8 @@ struct RenderTests {
     }
 
     @Test func listsNumberedByTheDictionaryKeepTheirNumbers() {
+        #expect(EntryPage.css.contains("ol:is([start], [reversed], [type], :has(> li[value]))"))
+        #expect(EntryPage.css.contains("list-style-type: revert-layer !important"))
         #expect(render(.html("<ol start=\"5\"><li value=\"7\">x</li></ol>")).contains("<ol start=\"5\"><li value=\"7\">x</li></ol>"))
     }
 
@@ -845,6 +847,51 @@ struct RenderTests {
     @Test func plainTextSeparatesBlocks() {
         let text = DefinitionRenderer.plainText(for: Definition(parts: [.html("<b>noun</b><ol><li>A fruit.</li></ol>")]))
         #expect(text == "noun\nA fruit.")
+    }
+
+    @Test(arguments: [
+        ("running", "run"), ("studies", "study"), ("stopped", "stop"), ("liked", "like"),
+        ("happier", "happy"), ("boxes", "box"), ("cats", "cat"), ("wolves", "wolf"), ("quickly", "quick"),
+    ])
+    func englishInflectionsIncludeBaseForm(word: String, base: String) {
+        #expect(EnglishInflections.candidates(for: word).contains(base))
+    }
+
+    @Test(arguments: [("ring", "re"), ("thing", "the"), ("seed", "see"), ("wing", "we")])
+    func twoLettersAreNotAStem(word: String, wrong: String) {
+        #expect(!EnglishInflections.candidates(for: word).contains(wrong))
+    }
+
+    @Test func entryPageBlocksNetworkAndCollapsesSections() {
+        let response = LookupResponse(query: "running", word: "run", results: [
+            LookupResult(dictionaryID: id, dictionaryName: "Wiktionary <EN>", languages: DictionaryLanguages(from: "en"), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false, definition: Definition(parts: [.plainText("to move")])),
+            ]),
+            LookupResult(dictionaryID: DictionaryID("other"), dictionaryName: "Other", languages: DictionaryLanguages(), entries: [
+                LookupEntry(headword: "colour", matchedTerm: "run", isSynonym: true, definition: Definition(parts: [.plainText("x")])),
+            ]),
+        ])
+        let html = EntryPage.html(for: response, options: EntryPage.Options(collapsed: [DictionaryID("other")]))
+        #expect(html.contains("default-src 'none'"))
+        // Two dictionaries share the height budget.
+        #expect(html.contains(EntryPage.heightCap(dictionaries: 2)))
+        #expect(EntryPage.heightCap(dictionaries: 2).contains("max-height: 15000000px"))
+        #expect(html.contains("Wiktionary &lt;EN&gt;"))
+        #expect(html.contains("Showing results for <b>run</b>"))
+        #expect(html.contains("<details open><summary><h2>Wiktionary"))
+        #expect(html.contains("<details><summary><h2>Other"))
+        #expect(html.contains("run → <a href=\"bword://colour\">colour</a>"))
+        #expect(html.contains("<div class=\"entries\" lang=\"en\">"))
+
+        // Empty language codes never emit empty `lang=""` attributes.
+        let emptyLangResponse = LookupResponse(query: "run", word: "run", results: [
+            LookupResult(dictionaryID: id, dictionaryName: "EmptyLang", languages: DictionaryLanguages(from: "", to: ""), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false, definition: Definition(parts: [.plainText("to move")])),
+            ]),
+        ])
+        let emptyLangHTML = EntryPage.html(for: emptyLangResponse)
+        #expect(!emptyLangHTML.contains("lang=\"\""))
+        #expect(emptyLangHTML.contains("<h1 class=\"headword\">run</h1>"))
     }
 
     @Test func summaryIsOneLineWithoutARepeatedHeadword() {

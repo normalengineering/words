@@ -271,4 +271,37 @@ struct TypesetterTests {
         #expect(DefinitionRenderer.pronunciation(in: Definition(parts: [.phonetic("rʌn")])) == "rʌn")
         #expect(DefinitionRenderer.pronunciation(in: Definition(parts: [.plainText("no ipa")])) == nil)
     }
+
+    @Test func headerShowsWordAndPronunciationOnce() {
+        let response = LookupResponse(query: "run", word: "run", results: [
+            LookupResult(dictionaryID: DictionaryID("a"), dictionaryName: "A", languages: DictionaryLanguages(), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false,
+                            definition: Definition(parts: [.html("/ɹʌn/\n<p><b>Verb</b></p><ol><li>To move.</li></ol>")])),
+            ]),
+            LookupResult(dictionaryID: DictionaryID("b"), dictionaryName: "B", languages: DictionaryLanguages(), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false,
+                            definition: Definition(parts: [.html("/rʌn/ <i>verb</i><br><ol><li>Go fast.</li></ol>")])),
+            ]),
+        ])
+        let html = EntryPage.html(for: response)
+        #expect(html.contains("<header class=\"entry-header\"><h1 class=\"headword\">run</h1><div class=\"header-pron\"><span class=\"delim\">/</span>ɹʌn<span class=\"delim\">/</span></div></header>"))
+        #expect(html.components(separatedBy: "ɹʌn").count == 2, "Shown once, in the header")
+        #expect(html.contains("<div class=\"html\"><h4 class=\"pos\">Verb</h4>"))
+        #expect(html.contains("rʌn"), "Other dictionaries keep their own pronunciation")
+
+        // Matching by result index keeps a later section's pronunciation even when IDs collide.
+        let duplicateIDs = LookupResponse(query: "run", word: "run", results: [
+            LookupResult(dictionaryID: DictionaryID("dup"), dictionaryName: "First", languages: DictionaryLanguages(), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false,
+                            definition: Definition(parts: [.html("/ɹʌn/ To move.")])),
+            ]),
+            LookupResult(dictionaryID: DictionaryID("dup"), dictionaryName: "Second", languages: DictionaryLanguages(), entries: [
+                LookupEntry(headword: "run", matchedTerm: "run", isSynonym: false,
+                            definition: Definition(parts: [.html("/rʌn/ Go fast.")])),
+            ]),
+        ])
+        let dupHTML = EntryPage.html(for: duplicateIDs)
+        #expect(dupHTML.components(separatedBy: "ɹʌn").count == 2)
+        #expect(dupHTML.contains("rʌn"))
+    }
 }
