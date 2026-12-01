@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		4E440000000000000000002C /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E4400000000000000000028 /* DictKit */; };
+		4E440000000000000000003D /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000003C /* DictKitUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +63,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4E440000000000000000002C /* DictKit in Frameworks */,
+				4E440000000000000000003D /* DictKitUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -116,6 +118,7 @@
 			name = Words;
 			packageProductDependencies = (
 				4E4400000000000000000028 /* DictKit */,
+				4E440000000000000000003C /* DictKitUI */,
 			);
 			productName = Words;
 			productReference = 4E4400000000000000000008 /* Words.app */;
@@ -505,6 +508,10 @@
 		4E4400000000000000000028 /* DictKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DictKit;
+		};
+		4E440000000000000000003C /* DictKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DictKitUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

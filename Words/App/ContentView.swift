@@ -6,6 +6,9 @@ struct ContentView: View {
     var body: some View {
         tabs
             .minimizesTabBarOnScroll()
+            .sheet(item: $navigation.presentedLookup) { target in
+                LookupSheet(word: target.word)
+            }
     }
 
     /// iOS 18's `Tab` API, so the tab bar becomes a sidebar on iPad; iOS 17 has only tab items.
@@ -33,11 +36,17 @@ struct ContentView: View {
         }
     }
 
-    /// Each tab's root screen. Filled in as the Search, Saved, and Library screens land.
+    /// Each tab's root screen. Filled in as the Saved and Library screens land.
+    @ViewBuilder
     private func content(for tab: AppTab) -> some View {
-        NavigationStack {
-            ContentUnavailableView {
-                label(for: tab)
+        switch tab {
+        case .search:
+            SearchView()
+        case .saved, .library:
+            NavigationStack {
+                ContentUnavailableView {
+                    label(for: tab)
+                }
             }
         }
     }
