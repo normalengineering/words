@@ -1,13 +1,16 @@
 import os
 import SwiftData
 import SwiftUI
+import UIKit
 
 private nonisolated let logger = Logger(subsystem: "org.normalengineering.words", category: "WordsApp")
 
 @main
 struct WordsApp: App {
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
+    @Environment(\.scenePhase) private var scenePhase
     let modelContainer: ModelContainer
-    @State private var navigation = NavigationCoordinator()
+    let services = AppServices()
 
     init() {
         let schema = Schema([HistoryEntry.self, SavedWord.self])
@@ -23,12 +26,39 @@ struct WordsApp: App {
                 configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
             )
         }
+        AppDelegate.libraryService = services.library
     }
 
     var body: some Scene {
         WindowGroup {
-            AppContainer(navigation: navigation)
+            AppContainer(services: services)
         }
         .modelContainer(modelContainer)
+        .onChange(of: scenePhase) { _, phase in
+            // App-level scenePhase aggregates all windows, so `.background` fires only when
+            // every scene is backgrounded and won't invalidate another window's Undo.
+            switch phase {
+            case .active: Task { await services.library.importDropFolder() }
+            case .background: services.library.emptyTrash()
+            default: break
+            }
+        }
+    }
+}
+
+/// Only needed so background downloads can finish while the app isn't running.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    static weak var libraryService: LibraryService?
+
+    func application(
+        _: UIApplication,
+        handleEventsForBackgroundURLSession identifier: String,
+        completionHandler: @escaping () -> Void
+    ) {
+        guard identifier == BackgroundDownloader.sessionIdentifier else { return completionHandler() }
+        // Attach the delegate and reconnect the session synchronously so iOS can deliver events
+        // even when relaunched in the background with no foreground scene.
+        Self.libraryService?.attachDownloader()
+        BackgroundDownloader.shared.handleBackgroundEvents(completionHandler: completionHandler)
     }
 }
