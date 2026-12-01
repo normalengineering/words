@@ -141,11 +141,16 @@ struct SearchView: View {
     }
 
     /// Moves to the next word for today. Storing the variant, not the word, reloads it through
-    /// the Word of the Day task, so it's the same word after a relaunch.
+    /// the Word of the Day task, so it's the same word after a relaunch. The day is fixed before
+    /// the lookup, so a shuffle that finishes after midnight is saved for the day it was picked
+    /// for and doesn't carry into the new day.
     private func shuffleWordOfTheDay() async {
-        guard let next = await library.engine.nextWordOfTheDay(after: wordOfTheDayVariant, excluding: wordOfTheDay?.word)
+        let date = Date.now
+        let day = WordOfTheDayCard.dayKey(for: date)
+        let variant = shuffledDay == day ? shuffledVariant : 0
+        guard let next = await library.engine.nextWordOfTheDay(on: date, after: variant, excluding: wordOfTheDay?.word)
         else { return }
-        shuffledDay = WordOfTheDayCard.todayKey
+        shuffledDay = day
         shuffledVariant = next.variant
     }
 
