@@ -5,26 +5,20 @@ import SwiftUI
 /// What Search shows before you type. The landing page leads with the Word of the Day; while
 /// the field is active, recent lookups take its place so you can go back to one in a tap.
 struct SearchHomeView: View {
+    /// Nil when Word of the Day is off or hidden for today.
     let wordOfTheDay: WordOfTheDay?
     /// The search field has focus.
     let isSearching: Bool
     let onShuffle: () -> Void
 
     @Environment(LibraryService.self) private var library
-    @AppStorage(AppSettings.showsWordOfTheDay) private var showsWordOfTheDay = true
-    @AppStorage(AppSettings.wordOfTheDayHiddenDay) private var hiddenDay = ""
     @Query(HistoryEntry.recent(limit: 8)) private var recent: [HistoryEntry]
-
-    private var visibleWord: WordOfTheDay? {
-        guard showsWordOfTheDay, hiddenDay != WordOfTheDayCard.todayKey else { return nil }
-        return wordOfTheDay
-    }
 
     var body: some View {
         Group {
             if isSearching, !recent.isEmpty {
                 RecentLookups(entries: recent)
-            } else if let word = visibleWord {
+            } else if let word = wordOfTheDay {
                 ScrollView {
                     WordOfTheDayCard(word: word, onShuffle: onShuffle)
                         .frame(maxWidth: 640)

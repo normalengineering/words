@@ -6,6 +6,8 @@ struct SearchView: View {
     @Environment(LibraryService.self) private var library
     @Environment(NavigationCoordinator.self) private var navigation
     @AppStorage(AppSettings.showsKeyboardOnLaunch) private var showsKeyboardOnLaunch = false
+    @AppStorage(AppSettings.showsWordOfTheDay) private var showsWordOfTheDay = true
+    @AppStorage(AppSettings.wordOfTheDayHiddenDay) private var hiddenDay = ""
     @AppStorage(AppSettings.wordOfTheDayVariant) private var shuffledVariant = 0
     @AppStorage(AppSettings.wordOfTheDayVariantDay) private var shuffledDay = ""
     @State private var model = SearchModel()
@@ -50,7 +52,17 @@ struct SearchView: View {
             hasFocusedOnLaunch = true
             isFieldFocused = true
         }
-        .task(id: WordOfTheDayKey(day: today, engineRevision: library.engineRevision, variant: wordOfTheDayVariant)) {
+        .task(id: WordOfTheDayKey(
+            day: today,
+            engineRevision: library.engineRevision,
+            variant: wordOfTheDayVariant,
+            isShown: isWordOfTheDayShown
+        )) {
+            // Picking a word can scan a dictionary, so skip it while the card is off or hidden.
+            guard isWordOfTheDayShown else {
+                wordOfTheDay = nil
+                return
+            }
             let word = await library.engine.wordOfTheDay(variant: wordOfTheDayVariant)
             guard !Task.isCancelled else { return }
             wordOfTheDay = word
@@ -79,7 +91,7 @@ struct SearchView: View {
         } else if library.isAllOff {
             allOff
         } else if query.isEmpty {
-            SearchHomeView(wordOfTheDay: wordOfTheDay, isSearching: isFieldFocused) {
+            SearchHomeView(wordOfTheDay: isWordOfTheDayShown ? wordOfTheDay : nil, isSearching: isFieldFocused) {
                 Task { await shuffleWordOfTheDay() }
             }
         } else if model.query == query, model.suggestions.isEmpty {
@@ -135,6 +147,11 @@ struct SearchView: View {
         }
     }
 
+    /// Word of the Day is on and wasn't hidden for today.
+    private var isWordOfTheDayShown: Bool {
+        showsWordOfTheDay && hiddenDay != WordOfTheDayCard.todayKey
+    }
+
     /// Today's shuffle of Word of the Day. A shuffle from an earlier day doesn't carry over.
     private var wordOfTheDayVariant: Int {
         shuffledDay == WordOfTheDayCard.todayKey ? shuffledVariant : 0
@@ -170,6 +187,7 @@ private struct WordOfTheDayKey: Hashable {
     var day: Date
     var engineRevision: Int
     var variant: Int
+    var isShown: Bool
 }
 
 private struct SuggestionRow: View {
