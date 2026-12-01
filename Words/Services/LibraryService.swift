@@ -458,7 +458,8 @@ final class LibraryService {
 
     /// Imports dictionaries dropped into the app's folder in the Files app. Only dictionary files,
     /// archives and folders containing a `.ifo` are touched; each installs on its own and is
-    /// removed once installed. Ones that fail move to "Not Imported" so they aren't retried.
+    /// removed once installed (from a folder, only the files the install used). Ones that fail
+    /// move to "Not Imported" so they aren't retried.
     func importDropFolder() async {
         let hasActiveDrop = isScanningDropFolder || installs.contains { install in
             guard install.id.hasPrefix("drop-") else { return false }
@@ -573,8 +574,9 @@ final class LibraryService {
         return FileIdentity(device: device, inode: inode, modified: attributes[.modificationDate] as? Date)
     }
 
-    /// Installed items go. Ones that failed or were cancelled move to "Not Imported", so the next
-    /// scan doesn't install them anyway. Anything put in an item's place meanwhile stays.
+    /// Installed items go; from a folder, only the dictionary files, so nothing else in it is
+    /// lost. Ones that failed or were cancelled move to "Not Imported", so the next scan doesn't
+    /// install them anyway. Anything put in an item's place meanwhile stays.
     @concurrent
     private static func cleanUpDrop(_ batch: [DropSource], installed: Bool, dropFolder: URL) async {
         // Loose files are one dictionary: if any changed, all of them stay.
@@ -588,10 +590,32 @@ final class LibraryService {
         }
         for source in batch {
             if installed {
-                try? fileManager.removeItem(at: source.url)
+                if source.contents == nil {
+                    try? fileManager.removeItem(at: source.url)
+                } else {
+                    removeInstalledFiles(in: source.url)
+                }
             } else {
                 try? fileManager.createDirectory(at: rejected, withIntermediateDirectories: true)
                 try? fileManager.moveItem(at: source.url, to: uniqueDestination(for: source.url.lastPathComponent, in: rejected))
+            }
+        }
+    }
+
+    /// Deletes each dictionary's files and resource folder, as DictKit finds them in `folder`, then
+    /// any folders that leaves empty, deepest first.
+    nonisolated private static func removeInstalledFiles(in folder: URL) {
+        let fileManager = FileManager.default
+        for fileSet in (try? FormatRegistry.locateAll(in: folder)) ?? [] {
+            for item in fileSet.files + [fileSet.resourceDirectory].compactMap(\.self) {
+                try? fileManager.removeItem(at: item)
+            }
+        }
+        let subfolders = (fileManager.enumerator(at: folder, includingPropertiesForKeys: [.isDirectoryKey])?.allObjects as? [URL] ?? [])
+            .filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true }
+        for candidate in subfolders.sorted(by: { $0.pathComponents.count > $1.pathComponents.count }) + [folder] {
+            if (try? fileManager.contentsOfDirectory(atPath: candidate.path))?.isEmpty == true {
+                try? fileManager.removeItem(at: candidate)
             }
         }
     }

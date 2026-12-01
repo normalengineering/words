@@ -7,7 +7,8 @@ public enum FormatRegistry {
         formats.first { $0.identifier == identifier }
     }
 
-    static func locateAll(in directory: URL) throws -> [DictionaryFileSet] {
+    /// Every dictionary in `directory` and the files each one is made of.
+    public static func locateAll(in directory: URL) throws -> [DictionaryFileSet] {
         try formats.flatMap { try $0.locate(in: directory) }
     }
 }

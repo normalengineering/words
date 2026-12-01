@@ -317,7 +317,7 @@ struct LibraryServiceTests {
         try await withHarness { harness in
             let folder = harness.dropFolder
             let dropped = try harness.makeFixture(named: "Dropped")
-            // Not part of the dictionary, but the installed folder goes whole.
+            // Not part of the dictionary, so it stays once the dictionary's files are gone.
             try Data("read me".utf8).write(to: dropped.appending(path: "README.txt"))
             try FileManager.default.moveItem(at: dropped, to: folder.appending(path: "Dropped"))
             try Data("not a zip".utf8).write(to: folder.appending(path: "broken.zip"))
@@ -328,7 +328,8 @@ struct LibraryServiceTests {
 
             #expect(harness.service.dictionaries.map(\.name) == ["Dropped"])
             let remaining = try FileManager.default.contentsOfDirectory(atPath: folder.path).sorted()
-            #expect(remaining == [LibraryService.notImportedFolderName, "notes.txt"])
+            #expect(remaining == ["Dropped", LibraryService.notImportedFolderName, "notes.txt"])
+            #expect(try FileManager.default.contentsOfDirectory(atPath: folder.appending(path: "Dropped").path) == ["README.txt"])
             let rejected = folder.appending(path: LibraryService.notImportedFolderName)
             #expect(try FileManager.default.contentsOfDirectory(atPath: rejected.path) == ["broken.zip"])
 
