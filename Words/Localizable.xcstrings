@@ -1,6 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld Files" : {},
     "%lld words" : {
       "localizations" : {
         "en" : {
@@ -23,7 +24,9 @@
         }
       }
     },
+    "Files App" : {},
     "Library" : {},
+    "Other" : {},
     "Saved" : {},
     "Search" : {
       "comment" : "A tab that displays a search interface.",
