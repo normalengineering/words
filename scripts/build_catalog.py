@@ -663,8 +663,6 @@ def from_wikdict(stats):
             homepage=WIKDICT_HOMEPAGE,
             **{"from": lf, "to": lt},
         ))
-    if not out:
-        raise RuntimeError("no StarDict files found in %s" % WIKDICT_INDEX)
     return out
 
 
@@ -840,6 +838,10 @@ def main(argv=None):
     for name, fn in sources:
         log("fetching %s ..." % name)
         by_source[name] = fn(stats)
+        # An empty source usually means its upstream format changed; stop rather than
+        # publish a catalog that silently drops it.
+        if not by_source[name]:
+            raise RuntimeError("%s returned no dictionaries" % name)
 
     entries, seen = [], {}
     for source in SOURCE_PRIORITY:
