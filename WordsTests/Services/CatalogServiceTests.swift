@@ -9,6 +9,19 @@ struct CatalogServiceTests {
         CatalogService(bundled: Catalog(dictionaries: entries), cacheURL: nil, remoteURL: nil)
     }
 
+    /// `loadBundled()` falls back to an empty catalog, and decoding drops entries the app can't
+    /// install, so a broken or drifting `catalog.json` would otherwise go unnoticed.
+    @Test func bundledCatalogDecodesEveryEntry() throws {
+        let url = try #require(Bundle.main.url(forResource: "catalog", withExtension: "json"))
+        let raw = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let rawCount = try #require(raw["dictionaries"] as? [Any]).count
+
+        let catalog = CatalogService(bundled: CatalogService.loadBundled(), cacheURL: nil, remoteURL: nil)
+        #expect(rawCount > 0)
+        #expect(catalog.entries.count == rawCount)
+        #expect(catalog.starter(for: ["en"]) != nil)
+    }
+
     @Test func suggestionsMatchReaderLanguagesWithWiktionaryFirst() {
         let catalog = service([
             .fixture(id: "freedict-en-fr", name: "English–French", collection: "FreeDict", from: "en", to: "fr"),
