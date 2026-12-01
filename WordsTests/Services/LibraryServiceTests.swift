@@ -6,20 +6,6 @@ import Testing
 @Suite(.timeLimit(.minutes(1)))
 @MainActor
 struct LibraryServiceTests {
-    private func withHarness(
-        undoWindow: Duration = .seconds(8),
-        _ body: (LibraryHarness) async throws -> Void
-    ) async throws {
-        let harness = LibraryHarness(undoWindow: undoWindow)
-        do {
-            try await body(harness)
-        } catch {
-            await harness.cleanUp()
-            throw error
-        }
-        await harness.cleanUp()
-    }
-
     @Test func downloadingACatalogEntryInstallsIt() async throws {
         try await withHarness { harness in
             await harness.service.start()

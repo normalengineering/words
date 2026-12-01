@@ -112,6 +112,22 @@ struct LibraryHarness {
     }
 }
 
+/// Runs `body` with a fresh harness and removes its files afterwards, even when `body` throws.
+@MainActor
+func withHarness(
+    undoWindow: Duration = .seconds(8),
+    _ body: (LibraryHarness) async throws -> Void
+) async throws {
+    let harness = LibraryHarness(undoWindow: undoWindow)
+    do {
+        try await body(harness)
+    } catch {
+        await harness.cleanUp()
+        throw error
+    }
+    await harness.cleanUp()
+}
+
 /// Polls until `condition` holds; installs finish on background tasks.
 @MainActor
 func waitUntil(timeout: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
