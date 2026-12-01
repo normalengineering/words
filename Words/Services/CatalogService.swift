@@ -18,7 +18,9 @@ final class CatalogService {
     private(set) var catalog: Catalog
     private let cacheURL: URL?
     private let remoteURL: URL?
+    /// When a catalog was last fetched and decoded. Failed attempts don't count.
     private var lastRefresh: Date?
+    private var isRefreshing = false
 
     init(bundled: Catalog, cacheURL: URL?, remoteURL: URL?) {
         self.cacheURL = cacheURL
@@ -40,14 +42,18 @@ final class CatalogService {
     }
 
     func refreshIfNeeded() async {
-        guard let remoteURL else { return }
-        if let lastRefresh, Date().timeIntervalSince(lastRefresh) < 6 * 60 * 60 { return }
-        // A failed request doesn't count: try again the next time the catalog opens.
+        guard let remoteURL, !isRefreshing else { return }
+        if let lastRefresh, Date.now.timeIntervalSince(lastRefresh) < 6 * 60 * 60 { return }
+        isRefreshing = true
+        defer { isRefreshing = false }
+        // A failed request or an unreadable catalog doesn't count: try again the next time the
+        // catalog opens.
         guard let (data, response) = try? await URLSession.shared.data(from: remoteURL),
-              (response as? HTTPURLResponse)?.statusCode == 200
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let remote = try? Catalog.decode(data)
         else { return }
-        lastRefresh = Date()
-        guard let remote = try? Catalog.decode(data), remote.isNewer(than: catalog) else { return }
+        lastRefresh = .now
+        guard remote.isNewer(than: catalog) else { return }
         catalog = remote
         if let cacheURL { try? data.write(to: cacheURL, options: .atomic) }
     }
@@ -73,9 +79,11 @@ final class CatalogService {
             }
     }
 
-    /// The one-tap download offered on first launch: the best suggestion that's quick to get.
-    var starter: CatalogEntry? {
-        rankedSuggestions(for: Self.preferredLanguageCodes).first { ($0.size ?? 0) <= Self.starterSizeLimit }
+    /// The one-tap download offered on first launch: the best suggestion known to be quick to get.
+    func starter(for languageCodes: Set<String> = CatalogService.preferredLanguageCodes) -> CatalogEntry? {
+        rankedSuggestions(for: languageCodes).first { entry in
+            entry.size.map { $0 <= Self.starterSizeLimit } ?? false
+        }
     }
 
     static let starterSizeLimit: Int64 = 50_000_000

@@ -584,7 +584,7 @@ final class LibraryService {
         if !installed, batch.count > 1 {
             // Together and under their own names, so they can be dropped again as they are.
             let ifo = batch.first { $0.url.pathExtension.lowercased() == "ifo" }
-            rejected = uniqueDestination(for: ifo?.url.deletingPathExtension().lastPathComponent ?? "Dictionary", in: rejected)
+            rejected = reserveFolder(named: ifo?.url.deletingPathExtension().lastPathComponent ?? "Dictionary", in: rejected) ?? rejected
         }
         for source in batch {
             if installed {
@@ -603,15 +603,20 @@ final class LibraryService {
         return current.device == scanned.device && current.inode == scanned.inode && Self.contents(of: source.url) == contents
     }
 
-    /// A folder's files with their sizes and dates, to tell whether it changed.
+    /// A folder's files with their identities, sizes and dates, to tell whether it changed. A
+    /// file replaced by another gets a new identity. One whose details can't be read never
+    /// matches, so the folder is left alone.
     nonisolated private static func contents(of folder: URL) -> [String] {
         let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey]
         let enumerator = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: Array(keys))
         var entries: [String] = []
         while let url = enumerator?.nextObject() as? URL {
-            let values = try? url.resourceValues(forKeys: keys)
-            let modified = values?.contentModificationDate?.timeIntervalSinceReferenceDate ?? 0
-            entries.append("\(url.path) \(values?.fileSize ?? -1) \(modified)")
+            guard let identity = fileIdentity(of: url), let values = try? url.resourceValues(forKeys: keys) else {
+                entries.append("\(url.path) unreadable \(UUID().uuidString)")
+                continue
+            }
+            let modified = values.contentModificationDate?.timeIntervalSinceReferenceDate ?? 0
+            entries.append("\(url.path) \(identity.device):\(identity.inode) \(values.fileSize ?? -1) \(modified)")
         }
         return entries.sorted()
     }
@@ -645,6 +650,25 @@ final class LibraryService {
             if values?.isRegularFile == true && values?.isSymbolicLink != true { return true }
         }
         return false
+    }
+
+    /// Creates a new, empty folder called `name` (or "name 2", "name 3"…) in `directory`.
+    /// Creating it is the reservation, so cleanups running at the same time never share one.
+    nonisolated private static func reserveFolder(named name: String, in directory: URL) -> URL? {
+        let fileManager = FileManager.default
+        try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        for suffix in 1 ... 1000 {
+            let candidate = directory.appending(path: suffix == 1 ? name : "\(name) \(suffix)", directoryHint: .isDirectory)
+            do {
+                try fileManager.createDirectory(at: candidate, withIntermediateDirectories: false)
+                return candidate
+            } catch CocoaError.fileWriteFileExists {
+                continue
+            } catch {
+                return nil
+            }
+        }
+        return nil
     }
 
     nonisolated private static func uniqueDestination(for name: String, in directory: URL) -> URL {

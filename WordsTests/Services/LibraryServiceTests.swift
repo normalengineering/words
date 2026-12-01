@@ -3,6 +3,7 @@ import Foundation
 @testable import Words
 import Testing
 
+@Suite(.timeLimit(.minutes(1)))
 @MainActor
 struct LibraryServiceTests {
     private func withHarness(
@@ -127,11 +128,15 @@ struct LibraryServiceTests {
             harness.service.move(fromOffsets: [1], toOffset: 0)
             #expect(harness.service.dictionaries.map(\.name) == ["Second", "First"])
             #expect(harness.library.dictionaries().map(\.name) == ["Second", "First"])
+            await harness.service.waitForEngineSync()
+            #expect(await harness.service.engine.lookup("apple").results.map(\.dictionaryName) == ["Second", "First"])
 
             let second = try #require(harness.service.dictionaries.first)
             harness.service.setEnabled(false, for: second.id)
             #expect(await waitUntil { harness.service.enabledDictionaries.map(\.name) == ["First"] })
             #expect(await waitUntil { harness.library.dictionaries().first?.isEnabled == false })
+            await harness.service.waitForEngineSync()
+            #expect(await harness.service.engine.lookup("apple").results.map(\.dictionaryName) == ["First"])
 
             harness.service.remove(second.id)
             await harness.service.removalCleanup?.value
@@ -409,6 +414,24 @@ struct LibraryServiceTests {
 
             #expect(await waitUntil { harness.service.dictionaries.map(\.name) == ["Growing"] && harness.service.installs.isEmpty })
             #expect(FileManager.default.fileExists(atPath: dropped.appending(path: "added.txt").path))
+        }
+    }
+
+    @Test func dropsWithAFileReplacedDuringTheInstallAreLeftAlone() async throws {
+        try await withHarness { harness in
+            let dropped = harness.dropFolder.appending(path: "Replaced")
+            try FileManager.default.moveItem(at: try harness.makeFixture(named: "Replaced"), to: dropped)
+            await harness.service.importDropFolder()
+            // Replaced after the scan by a new file with the same size and date.
+            let index = dropped.appending(path: "fixture.idx")
+            let bytes = try Data(contentsOf: index)
+            let modified = try FileManager.default.attributesOfItem(atPath: index.path)[.modificationDate]
+            try FileManager.default.removeItem(at: index)
+            try bytes.write(to: index)
+            try FileManager.default.setAttributes([.modificationDate: try #require(modified)], ofItemAtPath: index.path)
+
+            #expect(await waitUntil { harness.service.dictionaries.map(\.name) == ["Replaced"] && harness.service.installs.isEmpty })
+            #expect(FileManager.default.fileExists(atPath: index.path))
         }
     }
 

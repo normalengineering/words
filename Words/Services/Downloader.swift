@@ -149,8 +149,12 @@ extension BackgroundDownloader: URLSessionDownloadDelegate {
         guard let (id, context) = Self.decode(downloadTask.taskDescription) else { return }
         let status = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 200
         guard (200 ..< 300).contains(status) else {
-            Task { @MainActor in
-                self.delegate?.downloadDidFail(id: id, context: context, error: URLError(.badServerResponse))
+            // Main queue (FIFO), like the other outcomes, so it's delivered before any later
+            // `urlSessionDidFinishEvents` completes the background session.
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    self.delegate?.downloadDidFail(id: id, context: context, error: URLError(.badServerResponse))
+                }
             }
             return
         }

@@ -33,9 +33,16 @@ struct CatalogServiceTests {
         let catalog = service(largeEntries + [
             .fixture(id: "small", size: 20_000_000, entries: 400_000),
         ])
-        if CatalogService.preferredLanguageCodes.contains("en") {
-            #expect(catalog.starter?.id == "small")
-        }
+        #expect(catalog.starter(for: ["en"])?.id == "small")
+    }
+
+    @Test func starterNeedsAKnownSize() {
+        let catalog = service([
+            .fixture(id: "unknown", size: nil, entries: 900_000),
+            .fixture(id: "known", size: 20_000_000, entries: 400_000),
+        ])
+        #expect(catalog.suggested(for: ["en"]).map(\.id) == ["unknown", "known"])
+        #expect(catalog.starter(for: ["en"])?.id == "known")
     }
 
     @Test func groupsByHeadwordLanguageAndSearchesLanguageNames() {

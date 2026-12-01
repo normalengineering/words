@@ -118,7 +118,11 @@ func waitUntil(timeout: Duration = .seconds(10), _ condition: () -> Bool) async 
     let deadline = ContinuousClock.now + timeout
     while !condition() {
         guard ContinuousClock.now < deadline else { return false }
-        try? await Task.sleep(for: .milliseconds(20))
+        do {
+            try await Task.sleep(for: .milliseconds(20))
+        } catch {
+            return false
+        }
     }
     return true
 }
