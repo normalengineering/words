@@ -1,0 +1,55 @@
+import DictKit
+import Foundation
+@testable import Words
+import Testing
+
+@MainActor
+struct CatalogServiceTests {
+    private func service(_ entries: [CatalogEntry]) -> CatalogService {
+        CatalogService(bundled: Catalog(dictionaries: entries), cacheURL: nil, remoteURL: nil)
+    }
+
+    @Test func suggestionsMatchReaderLanguagesWithWiktionaryFirst() {
+        let catalog = service([
+            .fixture(id: "freedict-en-fr", name: "English–French", collection: "FreeDict", from: "en", to: "fr"),
+            .fixture(id: "wikt-de", name: "German", from: "de", to: "de"),
+            .fixture(id: "gcide", name: "GCIDE", collection: "Other", entries: 108_000),
+            .fixture(id: "wikt-en-small", name: "English Small", entries: 1_000),
+            .fixture(id: "wikt-en-big", name: "English Big", entries: 800_000),
+        ])
+
+        let english = catalog.suggested(for: ["en"]).map(\.id)
+        #expect(english.prefix(2) == ["wikt-en-big", "wikt-en-small"])
+        #expect(english.contains("gcide"))
+        #expect(!english.contains("wikt-de"))
+        #expect(!english.contains("freedict-en-fr"), "Needs both languages")
+        #expect(catalog.suggested(for: ["en", "fr"]).map(\.id).contains("freedict-en-fr"))
+    }
+
+    @Test func starterSkipsLargeDownloads() {
+        let largeEntries = (1 ... 8).map { index in
+            CatalogEntry.fixture(id: "huge-\(index)", size: 90_000_000, entries: 2_000_000 - index)
+        }
+        let catalog = service(largeEntries + [
+            .fixture(id: "small", size: 20_000_000, entries: 400_000),
+        ])
+        if CatalogService.preferredLanguageCodes.contains("en") {
+            #expect(catalog.starter?.id == "small")
+        }
+    }
+
+    @Test func groupsByHeadwordLanguageAndSearchesLanguageNames() {
+        let catalog = service([
+            .fixture(id: "a", name: "Deutsch", from: "de", to: "de"),
+            .fixture(id: "b", name: "German–English", collection: "FreeDict", from: "de", to: "en"),
+            .fixture(id: "c", name: "Proto-Norse", collection: "Other", from: nil, to: "en"),
+        ])
+        let groups = catalog.languageGroups
+        #expect(groups.first { $0.code == "de" }?.entries.map(\.id) == ["a", "b"])
+        #expect(groups.contains { $0.code.isEmpty })
+
+        let germanName = DictionaryLanguages.name(for: "de")
+        #expect(Set(catalog.search(germanName).map(\.id)) == ["a", "b"])
+        #expect(catalog.search("FreeDict").map(\.id) == ["b"])
+    }
+}
