@@ -124,11 +124,18 @@ final class LibraryService {
         return values?.volumeAvailableCapacityForImportantUsage
     }
 
+    /// Space for a download, its extracted files and the index. Nil when the size is unknown or
+    /// too large to count.
+    func requiredSpace(for entry: CatalogEntry) -> Int64? {
+        guard let size = entry.size else { return nil }
+        let (required, overflow) = size.multipliedReportingOverflow(by: 3)
+        return overflow ? nil : required
+    }
+
     /// Whether there's room for a download, its extracted files and the index.
     func hasRoom(for entry: CatalogEntry) -> Bool {
         guard let size = entry.size, let available = availableCapacity else { return true }
-        let (required, overflow) = size.multipliedReportingOverflow(by: 3)
-        if overflow { return size < 0 }
+        guard let required = requiredSpace(for: entry) else { return size < 0 }
         return available > required
     }
 

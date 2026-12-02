@@ -44,4 +44,17 @@ extension View {
             .shadow(color: .black.opacity(0.08), radius: 12, y: 4)
         }
     }
+
+    /// On iOS 26.1+, shows install progress above the tab bar in every tab. Earlier versions show
+    /// it in the Library tab only.
+    @ViewBuilder
+    func installProgressAccessory(_ installs: [LibraryService.Install]) -> some View {
+        if #available(iOS 26.1, *) {
+            tabViewBottomAccessory(isEnabled: !installs.isEmpty) {
+                InstallAccessoryView(installs: installs)
+            }
+        } else {
+            self
+        }
+    }
 }

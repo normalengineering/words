@@ -6,6 +6,15 @@ import Testing
 @Suite(.timeLimit(.minutes(1)))
 @MainActor
 struct LibraryServiceTests {
+    @Test func requiredSpaceIsNilWhenTheSizeIsUnknownOrOverflows() async throws {
+        try await withHarness { harness in
+            let service = harness.service
+            #expect(service.requiredSpace(for: .fixture(size: 20_000_000)) == 60_000_000)
+            #expect(service.requiredSpace(for: .fixture(size: nil)) == nil)
+            #expect(service.requiredSpace(for: .fixture(size: .max / 2)) == nil)
+        }
+    }
+
     @Test func downloadingACatalogEntryInstallsIt() async throws {
         try await withHarness { harness in
             await harness.service.start()

@@ -2,10 +2,12 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var navigation: NavigationCoordinator
+    @Environment(LibraryService.self) private var library
 
     var body: some View {
         tabs
             .minimizesTabBarOnScroll()
+            .installProgressAccessory(library.installs.filter(\.isActive))
             .sheet(item: $navigation.presentedLookup) { target in
                 LookupSheet(word: target.word)
             }
@@ -22,6 +24,7 @@ struct ContentView: View {
                     } label: {
                         label(for: tab)
                     }
+                    .badge(badge(for: tab))
                 }
             }
             .tabViewStyle(.sidebarAdaptable)
@@ -31,24 +34,32 @@ struct ContentView: View {
                     content(for: tab)
                         .tabItem { label(for: tab) }
                         .tag(tab)
+                        .badge(badge(for: tab))
                 }
             }
         }
     }
 
-    /// Each tab's root screen. Filled in as the Saved and Library screens land.
+    /// Each tab's root screen. Filled in as the Saved screen lands.
     @ViewBuilder
     private func content(for tab: AppTab) -> some View {
         switch tab {
         case .search:
             SearchView()
-        case .saved, .library:
+        case .library:
+            LibraryView()
+        case .saved:
             NavigationStack {
                 ContentUnavailableView {
                     label(for: tab)
                 }
             }
         }
+    }
+
+    /// Installs in progress, on the Library tab. Zero shows no badge.
+    private func badge(for tab: AppTab) -> Int {
+        tab == .library ? library.installs.count : 0
     }
 
     private func label(for tab: AppTab) -> some View {
