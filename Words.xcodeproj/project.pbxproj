@@ -29,6 +29,13 @@
 			remoteGlobalIDString = 4E4400000000000000000004;
 			remoteInfo = Words;
 		};
+		4E4400000000000000000023 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4E4400000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4E4400000000000000000004;
+			remoteInfo = Words;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -49,6 +56,7 @@
 		4E4400000000000000000008 /* Words.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Words.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E4400000000000000000009 /* LookUpExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LookUpExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E440000000000000000000A /* WordsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WordsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E440000000000000000000B /* WordsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WordsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -95,6 +103,11 @@
 			path = LookUpExtension;
 			sourceTree = "<group>";
 		};
+		4E4400000000000000000010 /* WordsUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WordsUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -123,6 +136,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4E440000000000000000001E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -133,6 +153,7 @@
 				4E440000000000000000000C /* Words */,
 				4E440000000000000000000D /* LookUpExtension */,
 				4E440000000000000000000F /* WordsTests */,
+				4E4400000000000000000010 /* WordsUITests */,
 				4E4400000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -143,6 +164,7 @@
 				4E4400000000000000000008 /* Words.app */,
 				4E4400000000000000000009 /* LookUpExtension.appex */,
 				4E440000000000000000000A /* WordsTests.xctest */,
+				4E440000000000000000000B /* WordsUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -225,6 +247,29 @@
 			productReference = 4E440000000000000000000A /* WordsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		4E4400000000000000000007 /* WordsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E440000000000000000003E /* Build configuration list for PBXNativeTarget "WordsUITests" */;
+			buildPhases = (
+				4E440000000000000000001D /* Sources */,
+				4E440000000000000000001E /* Frameworks */,
+				4E440000000000000000001F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4E4400000000000000000026 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4E4400000000000000000010 /* WordsUITests */,
+			);
+			name = WordsUITests;
+			packageProductDependencies = (
+			);
+			productName = WordsUITests;
+			productReference = 4E440000000000000000000B /* WordsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -242,6 +287,10 @@
 						CreatedOnToolsVersion = 27.1;
 					};
 					4E4400000000000000000006 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 4E4400000000000000000004;
+					};
+					4E4400000000000000000007 = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = 4E4400000000000000000004;
 					};
@@ -267,6 +316,7 @@
 				4E4400000000000000000004 /* Words */,
 				4E4400000000000000000005 /* LookUpExtension */,
 				4E4400000000000000000006 /* WordsTests */,
+				4E4400000000000000000007 /* WordsUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -287,6 +337,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4E4400000000000000000019 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E440000000000000000001F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -317,6 +374,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4E440000000000000000001D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -329,6 +393,11 @@
 			isa = PBXTargetDependency;
 			target = 4E4400000000000000000004 /* Words */;
 			targetProxy = 4E4400000000000000000022 /* PBXContainerItemProxy */;
+		};
+		4E4400000000000000000026 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4E4400000000000000000004 /* Words */;
+			targetProxy = 4E4400000000000000000023 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -622,6 +691,42 @@
 			};
 			name = Release;
 		};
+		4E440000000000000000003F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Words;
+			};
+			name = Debug;
+		};
+		4E4400000000000000000040 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Words;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -657,6 +762,15 @@
 			buildConfigurations = (
 				4E4400000000000000000037 /* Debug */,
 				4E4400000000000000000038 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E440000000000000000003E /* Build configuration list for PBXNativeTarget "WordsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E440000000000000000003F /* Debug */,
+				4E4400000000000000000040 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

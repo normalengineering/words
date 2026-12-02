@@ -1,7 +1,8 @@
 import Foundation
 
-/// A minimal StarDict dictionary on disk: HTML definitions, plain `.idx` and `.dict`.
-enum StarDictFixture {
+/// A minimal StarDict dictionary on disk: HTML definitions, plain `.idx` and `.dict`. Used by
+/// the unit tests and, through `UITestSupport`, the UI tests.
+nonisolated enum StarDictFixture {
     static let entries: [(word: String, definition: String)] = [
         ("apple", "<b>noun</b><ol><li>The round fruit of a tree of the rose family.</li><li>See also <a href=\"bword://pear\">pear</a>.</li></ol>"),
         ("apricot", "<b>noun</b><ol><li>A juicy, soft fruit resembling a small peach.</li></ol>"),
