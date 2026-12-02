@@ -15,6 +15,18 @@ struct LibraryServiceTests {
         }
     }
 
+    @Test func importsLeftByAnEarlierRunAreDeleted() async throws {
+        try await withHarness { harness in
+            let inbox = harness.root.appending(path: "Inbox")
+            let leftover = inbox.appending(path: "import-1/fixture.dict")
+            try FileManager.default.createDirectory(at: leftover.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: leftover)
+
+            _ = LibraryService(library: harness.library, downloader: FakeDownloader(), inbox: inbox, dropFolder: nil)
+            #expect(!FileManager.default.fileExists(atPath: inbox.path))
+        }
+    }
+
     @Test func downloadingACatalogEntryInstallsIt() async throws {
         try await withHarness { harness in
             await harness.service.start()

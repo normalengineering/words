@@ -46,6 +46,10 @@ final class BackgroundDownloader: NSObject, Downloading {
     private var lastReported: [Int: Date] = [:]
 
     private lazy var session: URLSession = {
+        // Finished downloads are moved here and deleted once installed. Until the session exists,
+        // nothing in this process has been delivered, so anything here is from an earlier run that
+        // ended mid-install and will never be installed.
+        try? FileManager.default.removeItem(at: inbox)
         let configuration = URLSessionConfiguration.background(withIdentifier: Self.sessionIdentifier)
         configuration.sessionSendsLaunchEvents = true
         configuration.isDiscretionary = false
