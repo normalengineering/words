@@ -1,3 +1,4 @@
+import AppIntents
 import os
 import SwiftData
 import SwiftUI
@@ -27,6 +28,12 @@ struct WordsApp: App {
             )
         }
         AppDelegate.libraryService = services.library
+
+        // For the App Intents' `@Dependency` properties.
+        let navigation = services.navigation
+        let library = services.library
+        AppDependencyManager.shared.add(dependency: navigation)
+        AppDependencyManager.shared.add(dependency: library)
     }
 
     var body: some Scene {

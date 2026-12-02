@@ -7,11 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4E4400000000000000000020 /* LookUpExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4E4400000000000000000009 /* LookUpExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4E440000000000000000002C /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E4400000000000000000028 /* DictKit */; };
 		4E440000000000000000003D /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000003C /* DictKitUI */; };
+		4E440000000000000000002E /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000002A /* DictKit */; };
+		4E440000000000000000002F /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000002B /* DictKitUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		4E4400000000000000000021 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4E4400000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4E4400000000000000000005;
+			remoteInfo = LookUpExtension;
+		};
 		4E4400000000000000000022 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 4E4400000000000000000001 /* Project object */;
@@ -21,8 +31,23 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		4E4400000000000000000016 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4E4400000000000000000020 /* LookUpExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		4E4400000000000000000008 /* Words.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Words.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E4400000000000000000009 /* LookUpExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LookUpExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4E440000000000000000000A /* WordsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WordsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -33,6 +58,13 @@
 				Info.plist,
 			);
 			target = 4E4400000000000000000004 /* Words */;
+		};
+		4E4400000000000000000012 /* Exceptions for "LookUpExtension" folder in "LookUpExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4E4400000000000000000005 /* LookUpExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -55,6 +87,14 @@
 			path = WordsTests;
 			sourceTree = "<group>";
 		};
+		4E440000000000000000000D /* LookUpExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4E4400000000000000000012 /* Exceptions for "LookUpExtension" folder in "LookUpExtension" target */,
+			);
+			path = LookUpExtension;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +114,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4E4400000000000000000018 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E440000000000000000002E /* DictKit in Frameworks */,
+				4E440000000000000000002F /* DictKitUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -82,6 +131,7 @@
 			children = (
 				4E440000000000000000000E /* Shared */,
 				4E440000000000000000000C /* Words */,
+				4E440000000000000000000D /* LookUpExtension */,
 				4E440000000000000000000F /* WordsTests */,
 				4E4400000000000000000003 /* Products */,
 			);
@@ -91,6 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				4E4400000000000000000008 /* Words.app */,
+				4E4400000000000000000009 /* LookUpExtension.appex */,
 				4E440000000000000000000A /* WordsTests.xctest */,
 			);
 			name = Products;
@@ -106,10 +157,12 @@
 				4E4400000000000000000013 /* Sources */,
 				4E4400000000000000000014 /* Frameworks */,
 				4E4400000000000000000015 /* Resources */,
+				4E4400000000000000000016 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4E4400000000000000000024 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4E440000000000000000000C /* Words */,
@@ -123,6 +176,31 @@
 			productName = Words;
 			productReference = 4E4400000000000000000008 /* Words.app */;
 			productType = "com.apple.product-type.application";
+		};
+		4E4400000000000000000005 /* LookUpExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E4400000000000000000036 /* Build configuration list for PBXNativeTarget "LookUpExtension" */;
+			buildPhases = (
+				4E4400000000000000000017 /* Sources */,
+				4E4400000000000000000018 /* Frameworks */,
+				4E4400000000000000000019 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4E440000000000000000000D /* LookUpExtension */,
+				4E440000000000000000000E /* Shared */,
+			);
+			name = LookUpExtension;
+			packageProductDependencies = (
+				4E440000000000000000002A /* DictKit */,
+				4E440000000000000000002B /* DictKitUI */,
+			);
+			productName = LookUpExtension;
+			productReference = 4E4400000000000000000009 /* LookUpExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		4E4400000000000000000006 /* WordsTests */ = {
 			isa = PBXNativeTarget;
@@ -160,6 +238,9 @@
 					4E4400000000000000000004 = {
 						CreatedOnToolsVersion = 27.1;
 					};
+					4E4400000000000000000005 = {
+						CreatedOnToolsVersion = 27.1;
+					};
 					4E4400000000000000000006 = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = 4E4400000000000000000004;
@@ -184,6 +265,7 @@
 			projectRoot = "";
 			targets = (
 				4E4400000000000000000004 /* Words */,
+				4E4400000000000000000005 /* LookUpExtension */,
 				4E4400000000000000000006 /* WordsTests */,
 			);
 		};
@@ -198,6 +280,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4E440000000000000000001C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E4400000000000000000019 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -221,9 +310,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4E4400000000000000000017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		4E4400000000000000000024 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4E4400000000000000000005 /* LookUpExtension */;
+			targetProxy = 4E4400000000000000000021 /* PBXContainerItemProxy */;
+		};
 		4E4400000000000000000025 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 4E4400000000000000000004 /* Words */;
@@ -465,6 +566,62 @@
 			};
 			name = Release;
 		};
+		4E4400000000000000000037 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LookUpExtension/LookUpExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8FNVWC4DBU;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LookUpExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Look Up";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.words.LookUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4E4400000000000000000038 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LookUpExtension/LookUpExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8FNVWC4DBU;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LookUpExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Look Up";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.words.LookUp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -495,6 +652,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		4E4400000000000000000036 /* Build configuration list for PBXNativeTarget "LookUpExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E4400000000000000000037 /* Debug */,
+				4E4400000000000000000038 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -510,6 +676,14 @@
 			productName = DictKit;
 		};
 		4E440000000000000000003C /* DictKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DictKitUI;
+		};
+		4E440000000000000000002A /* DictKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DictKit;
+		};
+		4E440000000000000000002B /* DictKitUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DictKitUI;
 		};

@@ -12,6 +12,16 @@
       }
     },
     "%@. Undo available." : {},
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%lld Files" : {},
     "%lld words" : {
       "localizations" : {
@@ -73,11 +83,14 @@
     "From %@" : {},
     "Get" : {},
     "Get %@" : {},
+    "Get Definition" : {},
     "Get Dictionaries" : {},
     "Get More Dictionaries" : {},
+    "Get the definition of ${word}" : {},
     "Hide for Today" : {},
     "History" : {},
     "History Is Off" : {},
+    "I couldn't find “%@” in your dictionaries." : {},
     "Import from Files" : {},
     "Imports StarDict dictionaries (.ifo, .idx, .dict.dz) as files, folders, or .zip, .tar.gz and .tar.xz archives. You can also drop them into this app's folder in the Files app." : {},
     "Installed" : {},
@@ -89,8 +102,10 @@
     "Languages" : {},
     "Library" : {},
     "License" : {},
+    "Look Up Word" : {},
     "Look Up a Word" : {},
     "Look Up “%@”" : {},
+    "Look up ${word}" : {},
     "More" : {},
     "No Dictionaries" : {},
     "No History" : {},
@@ -101,6 +116,7 @@
     "Not Enough Storage" : {},
     "OK" : {},
     "Open Library" : {},
+    "Opens a word in your dictionaries." : {},
     "Opens the full entry" : {},
     "Other" : {},
     "Pronounce" : {},
@@ -118,6 +134,7 @@
     "Results from your %lld dictionaries appear as you type." : {},
     "Retry" : {},
     "Retry %@" : {},
+    "Returns the definition of a word from your first dictionary that has it." : {},
     "Save" : {},
     "Saved" : {},
     "Saved Words" : {},
@@ -153,7 +170,9 @@
     "Version" : {},
     "Waiting for Wi‑Fi" : {},
     "Website" : {},
+    "Which word?" : {},
     "Wiktionary" : {},
+    "Word" : {},
     "Word of the Day" : {},
     "Word of the Day: %@. %@" : {
       "localizations" : {
@@ -168,6 +187,7 @@
     "Words" : {},
     "Words you look up appear here." : {},
     "Yesterday" : {},
+    "You don't have any dictionaries turned on yet." : {},
     "large" : {},
     "“%@” needs about %@ of free space. Delete dictionaries or other files, then try again." : {
       "localizations" : {
