@@ -23,16 +23,10 @@ struct SettingsView: View {
                 }
 
                 Section("About") {
-                    Link(destination: AppLinks.sourceCode) {
-                        Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
-                    }
-                    Link(destination: AppLinks.contact) {
-                        Label("Contact Us", systemImage: "envelope")
-                    }
                     NavigationLink {
-                        AcknowledgementsView()
+                        ContactUsView()
                     } label: {
-                        Label("Acknowledgements", systemImage: "doc.text")
+                        Label("Contact Us", systemImage: "envelope")
                     }
                     LabeledContent("Version", value: version)
                 }

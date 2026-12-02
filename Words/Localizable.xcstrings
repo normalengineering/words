@@ -62,9 +62,6 @@
     "About" : {
 
     },
-    "Acknowledgements" : {
-
-    },
     "Alternate Forms" : {
 
     },
@@ -156,6 +153,9 @@
 
     },
     "Downloading…" : {
+
+    },
+    "Email" : {
 
     },
     "Files App" : {
@@ -374,13 +374,13 @@
     "Shuffle" : {
 
     },
+    "Since we collect no data, contacting us is the only way to share suggestions, give feedback or report a bug. We appreciate your feedback!" : {
+
+    },
     "Size" : {
 
     },
     "Source" : {
-
-    },
-    "Source Code" : {
 
     },
     "Stop Download" : {
