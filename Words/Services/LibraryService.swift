@@ -111,6 +111,9 @@ final class LibraryService {
         self.downloader = downloader
         self.inbox = inbox
         self.dropFolder = dropFolder
+        // Imports are copied here and deleted once installed. No import has started yet, so
+        // anything here is from an earlier run that ended mid-install.
+        try? FileManager.default.removeItem(at: inbox)
     }
 
     var enabledDictionaries: [InstalledDictionary] { dictionaries.filter(\.isEnabled) }
