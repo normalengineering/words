@@ -75,6 +75,7 @@ struct LibraryView: View {
             }
             .removalUndoBanner()
             .navigationTitle("Library")
+            .settingsToolbar()
             .toolbar {
                 if !library.dictionaries.isEmpty {
                     EditButton()

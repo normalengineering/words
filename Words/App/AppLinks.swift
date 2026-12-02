@@ -3,6 +3,9 @@ import Foundation
 
 enum AppLinks {
     static let catalog = URL(string: "https://raw.githubusercontent.com/normalengineering/words/main/Words/Resources/catalog.json")!
+    static let sourceCode = URL(string: "https://github.com/normalengineering/words")!
+    /// The subject tells our shared inbox which app it's about.
+    static let contact = URL(string: "mailto:info@normalengineering.org?subject=Words")!
 
     /// The word on Wiktionary, in the given language's edition.
     static func wiktionary(_ word: String, language: String?) -> URL? {

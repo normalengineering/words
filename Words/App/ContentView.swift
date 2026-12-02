@@ -8,6 +8,9 @@ struct ContentView: View {
         tabs
             .minimizesTabBarOnScroll()
             .installProgressAccessory(library.installs.filter(\.isActive))
+            .sheet(isPresented: $navigation.isSettingsPresented) {
+                SettingsView()
+            }
             .sheet(item: $navigation.presentedLookup) { target in
                 LookupSheet(word: target.word)
             }
@@ -40,20 +43,13 @@ struct ContentView: View {
         }
     }
 
-    /// Each tab's root screen. Filled in as the Saved screen lands.
+    /// Each tab's root screen.
     @ViewBuilder
     private func content(for tab: AppTab) -> some View {
         switch tab {
-        case .search:
-            SearchView()
-        case .library:
-            LibraryView()
-        case .saved:
-            NavigationStack {
-                ContentUnavailableView {
-                    label(for: tab)
-                }
-            }
+        case .search: SearchView()
+        case .saved: SavedView()
+        case .library: LibraryView()
         }
     }
 
