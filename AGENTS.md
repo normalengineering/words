@@ -15,7 +15,7 @@ third-party dependency is ZIPFoundation, listed in Settings → Acknowledgements
 ## Build and test
 ```sh
 # DictKit runs on the Mac, so its tests take seconds. Put logic there when you can.
-cd DictKit && swift test
+swift test --package-path DictKit
 
 # App unit tests
 xcodebuild test -project Words.xcodeproj -scheme Words -only-testing:WordsTests \
