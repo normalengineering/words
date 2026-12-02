@@ -113,8 +113,11 @@ final class BackgroundDownloader: NSObject, Downloading {
     }
 
     func activeDownloads() async -> [(id: String, context: String)] {
+        // Newest first: if the app was killed before a replaced attempt was cancelled, the
+        // caller keeps the first one per dictionary, which should be the replacement.
         await session.allTasks
             .filter { $0.state == .running || $0.state == .suspended }
+            .sorted { $0.taskIdentifier > $1.taskIdentifier }
             .compactMap { Self.decode($0.taskDescription) }
     }
 
