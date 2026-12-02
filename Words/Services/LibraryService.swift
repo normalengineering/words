@@ -159,8 +159,15 @@ final class LibraryService {
         library.removeLeftoverStaging()
         emptyLibraryTrash()
         await reload()
-        for download in await downloader.activeDownloads() where !installs.contains(where: { $0.id == download.id }) {
-            guard let decoded = DownloadContext.decode(download.context) else {
+        for download in await downloader.activeDownloads() {
+            let decoded = DownloadContext.decode(download.context)
+            if let shown = installs.first(where: { $0.id == download.id }) {
+                // An attempt replaced just before the app was killed, so it was never cancelled.
+                // Its row is gone once the replacement installs, so mark it ended now.
+                if let decoded, decoded.attempt != shown.attempt { endedAttempts.insert(decoded.attempt) }
+                continue
+            }
+            guard let decoded else {
                 downloader.cancel(id: download.id)
                 continue
             }
