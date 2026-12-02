@@ -38,13 +38,20 @@ final class ActionViewController: UIViewController {
         return ""
     }
 
+    /// A selection to look up is a word or phrase, so larger shared text and files are skipped
+    /// rather than read into memory.
+    private static let maxTextBytes = 64 * 1024
+
     private static func extractText(from item: any NSSecureCoding) -> String? {
         if let string = item as? String { return string }
         if let attributed = item as? NSAttributedString { return attributed.string }
         if let data = item as? Data {
+            guard data.count <= maxTextBytes else { return nil }
             return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16)
         }
         if let url = item as? URL, url.isFileURL {
+            guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                  size <= maxTextBytes else { return nil }
             return try? String(contentsOf: url, encoding: .utf8)
         }
         return nil
