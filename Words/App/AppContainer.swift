@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 /// Puts the app's services in the environment and connects them to the app lifecycle.
 struct AppContainer: View {
@@ -17,6 +18,10 @@ struct AppContainer: View {
             }
             .task {
                 await services.network.monitor()
+            }
+            // Installing, reordering or turning off dictionaries can change the widget's word too.
+            .onChange(of: library.engineRevision) {
+                WidgetCenter.shared.reloadTimelines(ofKind: WordOfTheDayState.widgetKind)
             }
             .onOpenURL { url in
                 if url.isFileURL {

@@ -17,6 +17,7 @@ struct WordsApp: App {
         if UITestSupport.isActive, let bundleID = Bundle.main.bundleIdentifier {
             // Each UI test starts from default settings; launch arguments still override them.
             UserDefaults.standard.removePersistentDomain(forName: bundleID)
+            WordOfTheDayState.defaults.removePersistentDomain(forName: SharedConstants.appGroup)
         }
         let schema = Schema([HistoryEntry.self, SavedWord.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: UITestSupport.isActive)
