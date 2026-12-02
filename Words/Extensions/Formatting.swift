@@ -13,10 +13,15 @@ extension DictionaryLanguages {
         }
     }
 
-    /// The language's name in the user's language ("de" → "German"), or "" for no code.
+    /// English names from the catalog, kept current by `CatalogService`.
+    static var catalogNames: [String: String] = [:]
+
+    /// The language's name in the user's language ("de" → "German"), or "" for no code. iOS has no
+    /// name for many historical and regional languages ("acw"), so those use the catalog's.
     static func name(for code: String?) -> String {
         guard let code, !code.isEmpty else { return "" }
-        return Locale.current.localizedString(forLanguageCode: code) ?? code
+        if let name = Locale.current.localizedString(forLanguageCode: code), name != code { return name }
+        return catalogNames[code] ?? code
     }
 
     /// "German → English · 12,345 words · 4.5 MB", leaving out whatever isn't known.

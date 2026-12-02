@@ -246,8 +246,25 @@ def lang_from_name(name):
     return norm_lang(code) if code else None
 
 
+_CODE_TO_WIKTIONARY_NAME = {}
+for _n, _c in sorted(WIKTIONARY_LANGUAGES.items()):
+    _CODE_TO_WIKTIONARY_NAME.setdefault(norm_lang(_c), _n)
+
+
+def known_lang_name(code):
+    """The English name for a code, or None when there's none in the tables above."""
+    return ISO1_NAMES.get(code) or ISO3_NAMES.get(code) or _CODE_TO_WIKTIONARY_NAME.get(code)
+
+
 def lang_name(code):
-    return ISO1_NAMES.get(code) or ISO3_NAMES.get(code) or (code or "?")
+    return known_lang_name(code) or (code or "?")
+
+
+def language_names(entries):
+    """English names for every language code in the catalog. The app uses them when the device
+    has no name of its own for a code (often the case for historical and regional languages)."""
+    codes = {e.get(k) for e in entries for k in ("from", "to")} - {None}
+    return {c: n for c in sorted(codes) if (n := known_lang_name(c))}
 
 
 # --------------------------------------------------------------------------
@@ -875,6 +892,7 @@ def main(argv=None):
         "attribution": ATTRIBUTION,
         "dictionaries": finalize(entries),
     }
+    catalog["languageNames"] = language_names(catalog["dictionaries"])
 
     out_dir = os.path.dirname(os.path.abspath(args.output))
     os.makedirs(out_dir, exist_ok=True)

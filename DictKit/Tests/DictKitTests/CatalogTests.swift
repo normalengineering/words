@@ -71,6 +71,15 @@ struct CatalogTests {
         #expect(entries[1].size == 10 && entries[1].entries == 0)
     }
 
+    @Test func catalogKeepsLanguageNamesAndToleratesBadOnes() throws {
+        let entry = #"{"id": "a", "name": "A", "collection": "Other", "format": "stardict", "url": "https://example.org/a.tar.gz"}"#
+        let named = #"{"version": 1, "dictionaries": [\#(entry)], "languageNames": {"acw": "Hijazi Arabic"}}"#
+        #expect(try Catalog.decode(Data(named.utf8)).languageNames == ["acw": "Hijazi Arabic"])
+        let malformed = #"{"version": 1, "dictionaries": [\#(entry)], "languageNames": ["acw"]}"#
+        let catalog = try Catalog.decode(Data(malformed.utf8))
+        #expect(catalog.languageNames.isEmpty && catalog.dictionaries.count == 1)
+    }
+
     @Test func catalogsCompareByGenerationDate() {
         let older = Catalog(generated: "2026-11-01T00:00:00Z", dictionaries: [])
         let newer = Catalog(generated: "2026-11-12T08:30:00Z", dictionaries: [])

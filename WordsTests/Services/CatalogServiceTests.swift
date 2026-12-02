@@ -22,6 +22,13 @@ struct CatalogServiceTests {
         #expect(catalog.starter(for: ["en"]) != nil)
     }
 
+    @Test func everyBundledLanguageHasAName() {
+        let catalog = CatalogService(bundled: CatalogService.loadBundled(), cacheURL: nil, remoteURL: nil)
+        let unnamed = catalog.languageGroups.filter { $0.name == $0.code }.map(\.code)
+        #expect(unnamed.isEmpty)
+        #expect(DictionaryLanguages.name(for: "acw") == "Hijazi Arabic")
+    }
+
     @Test func suggestionsMatchReaderLanguagesWithWiktionaryFirst() {
         let catalog = service([
             .fixture(id: "freedict-en-fr", name: "English–French", collection: "FreeDict", from: "en", to: "fr"),

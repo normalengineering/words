@@ -15,7 +15,9 @@ struct LanguageGroup: Identifiable, Hashable {
 @MainActor
 @Observable
 final class CatalogService {
-    private(set) var catalog: Catalog
+    private(set) var catalog: Catalog {
+        didSet { DictionaryLanguages.catalogNames = catalog.languageNames }
+    }
     private let cacheURL: URL?
     private let remoteURL: URL?
     /// When a catalog was last fetched and decoded. Failed attempts don't count.
@@ -31,6 +33,7 @@ final class CatalogService {
         } else {
             catalog = bundled
         }
+        DictionaryLanguages.catalogNames = catalog.languageNames
     }
 
     static func loadBundled() -> Catalog {
