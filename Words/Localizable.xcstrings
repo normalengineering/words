@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ used · %@ available" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ used · %2$@ available"
+          }
+        }
+      }
+    },
+    "%@. Undo available." : {},
     "%lld Files" : {},
     "%lld words" : {
       "localizations" : {
@@ -24,35 +35,78 @@
         }
       }
     },
+    "About" : {},
+    "Alternate Forms" : {},
+    "Author" : {},
+    "Based on your device languages." : {},
     "Browse Dictionaries" : {},
+    "Building index" : {},
+    "Building index %@" : {},
+    "Building index…" : {},
     "Cancel" : {},
     "Check the spelling, or look it up online." : {},
     "Clear Text" : {},
     "Copy Definition" : {},
     "Copy Word" : {},
+    "Date" : {},
+    "Details" : {},
+    "Details for %@" : {},
+    "Dictionaries" : {},
     "Dictionaries Are Off" : {},
+    "Dictionaries that are off stay installed but aren't searched." : {},
+    "Dictionary Removed" : {},
+    "Dismiss" : {},
+    "Download Now" : {},
     "Download Wiktionary and other free dictionaries, or import your own StarDict dictionaries." : {},
+    "Download on Wi‑Fi" : {},
+    "Download “%@”?" : {},
+    "Downloading %@" : {},
+    "Downloading…" : {},
     "Files App" : {},
+    "Filter" : {},
+    "Frees %@. You can undo right after." : {},
     "From %@" : {},
+    "Get" : {},
+    "Get %@" : {},
+    "Get Dictionaries" : {},
     "Get More Dictionaries" : {},
     "Hide for Today" : {},
     "Import from Files" : {},
+    "Imports StarDict dictionaries (.ifo, .idx, .dict.dz) as files, folders, or .zip, .tar.gz and .tar.xz archives. You can also drop them into this app's folder in the Files app." : {},
+    "Installed" : {},
+    "Installing" : {},
+    "Installing %lld Dictionaries" : {},
+    "Language" : {},
+    "Language or Dictionary" : {},
+    "Languages" : {},
     "Library" : {},
+    "License" : {},
     "Look Up a Word" : {},
     "Look Up “%@”" : {},
     "More" : {},
     "No Dictionaries" : {},
     "No Results for “%@”" : {},
     "None of your dictionaries have this word." : {},
+    "Not Enough Storage" : {},
+    "OK" : {},
     "Open Library" : {},
     "Opens the full entry" : {},
     "Other" : {},
     "Pronounce" : {},
     "Recent" : {},
+    "Recommended" : {},
+    "Remove" : {},
+    "Remove Dictionary" : {},
+    "Remove Download" : {},
     "Remove from Saved" : {},
+    "Removed %lld Dictionaries" : {},
+    "Removed “%@”" : {},
     "Results appear as you type." : {},
+    "Results appear in this order. Touch and hold to drag, or tap Edit." : {},
     "Results from %@ appear as you type." : {},
     "Results from your %lld dictionaries appear as you type." : {},
+    "Retry" : {},
+    "Retry %@" : {},
     "Save" : {},
     "Saved" : {},
     "Search" : {},
@@ -60,9 +114,25 @@
     "Search Wiktionary" : {},
     "See All" : {},
     "Share" : {},
+    "Shows the option to remove this dictionary" : {},
     "Shuffle" : {},
+    "Size" : {},
+    "Source" : {},
+    "Stop Download" : {},
+    "Suggested for You" : {},
+    "The free dictionary anyone can edit, in dozens of languages." : {},
+    "This is a %@ download and Low Data Mode is on." : {},
+    "This is a %@ download over cellular." : {},
+    "Turn Off" : {},
     "Turn Off Word of the Day" : {},
+    "Turn On" : {},
     "Turn on a dictionary in Library to search it." : {},
+    "Undo" : {},
+    "Use %@" : {},
+    "Use in Search" : {},
+    "Waiting for Wi‑Fi" : {},
+    "Website" : {},
+    "Wiktionary" : {},
     "Word of the Day" : {},
     "Word of the Day: %@. %@" : {
       "localizations" : {
@@ -70,6 +140,18 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Word of the Day: %1$@. %2$@"
+          }
+        }
+      }
+    },
+    "Words" : {},
+    "large" : {},
+    "“%@” needs about %@ of free space. Delete dictionaries or other files, then try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” needs about %2$@ of free space. Delete dictionaries or other files, then try again."
           }
         }
       }
