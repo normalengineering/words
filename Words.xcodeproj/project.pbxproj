@@ -9,9 +9,9 @@
 /* Begin PBXBuildFile section */
 		4E4400000000000000000020 /* LookUpExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4E4400000000000000000009 /* LookUpExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4E440000000000000000002C /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E4400000000000000000028 /* DictKit */; };
-		4E440000000000000000003D /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000003C /* DictKitUI */; };
 		4E440000000000000000002E /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000002A /* DictKit */; };
 		4E440000000000000000002F /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000002B /* DictKitUI */; };
+		4E440000000000000000003D /* DictKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000003C /* DictKitUI */; };
 		4E4400000000000000000043 /* WordsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4E4400000000000000000042 /* WordsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4E440000000000000000004C /* DictKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4E440000000000000000004B /* DictKit */; };
 /* End PBXBuildFile section */
@@ -103,6 +103,14 @@
 			path = Words;
 			sourceTree = "<group>";
 		};
+		4E440000000000000000000D /* LookUpExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4E4400000000000000000012 /* Exceptions for "LookUpExtension" folder in "LookUpExtension" target */,
+			);
+			path = LookUpExtension;
+			sourceTree = "<group>";
+		};
 		4E440000000000000000000E /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Shared;
@@ -111,14 +119,6 @@
 		4E440000000000000000000F /* WordsTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = WordsTests;
-			sourceTree = "<group>";
-		};
-		4E440000000000000000000D /* LookUpExtension */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				4E4400000000000000000012 /* Exceptions for "LookUpExtension" folder in "LookUpExtension" target */,
-			);
-			path = LookUpExtension;
 			sourceTree = "<group>";
 		};
 		4E4400000000000000000010 /* WordsUITests */ = {
@@ -146,19 +146,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4E440000000000000000001B /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		4E4400000000000000000018 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				4E440000000000000000002E /* DictKit in Frameworks */,
 				4E440000000000000000002F /* DictKitUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E440000000000000000001B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,8 +320,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				4E4400000000000000000046 /* WordsWidget */,
 				4E440000000000000000000E /* Shared */,
+				4E4400000000000000000046 /* WordsWidget */,
 			);
 			name = WordsWidget;
 			packageProductDependencies = (
@@ -347,9 +347,6 @@
 					4E4400000000000000000005 = {
 						CreatedOnToolsVersion = 27.1;
 					};
-					4E4400000000000000000041 = {
-						CreatedOnToolsVersion = 27.1;
-					};
 					4E4400000000000000000006 = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = 4E4400000000000000000004;
@@ -357,6 +354,9 @@
 					4E4400000000000000000007 = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = 4E4400000000000000000004;
+					};
+					4E4400000000000000000041 = {
+						CreatedOnToolsVersion = 27.1;
 					};
 				};
 			};
@@ -394,14 +394,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4E440000000000000000001C /* Resources */ = {
+		4E4400000000000000000019 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4E4400000000000000000019 /* Resources */ = {
+		4E440000000000000000001C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -432,14 +432,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4E440000000000000000001A /* Sources */ = {
+		4E4400000000000000000017 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4E4400000000000000000017 /* Sources */ = {
+		4E440000000000000000001A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -679,46 +679,6 @@
 			};
 			name = Release;
 		};
-		4E440000000000000000003A /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Words.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Words";
-			};
-			name = Debug;
-		};
-		4E440000000000000000003B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Words.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Words";
-			};
-			name = Release;
-		};
 		4E4400000000000000000037 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -772,6 +732,46 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4E440000000000000000003A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Words.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Words";
+			};
+			name = Debug;
+		};
+		4E440000000000000000003B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.normalengineering.wordsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Words.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Words";
 			};
 			name = Release;
 		};
@@ -888,20 +888,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4E4400000000000000000039 /* Build configuration list for PBXNativeTarget "WordsTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4E440000000000000000003A /* Debug */,
-				4E440000000000000000003B /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		4E4400000000000000000036 /* Build configuration list for PBXNativeTarget "LookUpExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				4E4400000000000000000037 /* Debug */,
 				4E4400000000000000000038 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E4400000000000000000039 /* Build configuration list for PBXNativeTarget "WordsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E440000000000000000003A /* Debug */,
+				4E440000000000000000003B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -938,15 +938,15 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = DictKit;
 		};
-		4E440000000000000000003C /* DictKitUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DictKitUI;
-		};
 		4E440000000000000000002A /* DictKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DictKit;
 		};
 		4E440000000000000000002B /* DictKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DictKitUI;
+		};
+		4E440000000000000000003C /* DictKitUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DictKitUI;
 		};
