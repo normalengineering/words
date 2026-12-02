@@ -1,0 +1,63 @@
+name: UI Tests
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Test identifier to run (e.g. WordsUITests or WordsUITests/WordsUITests/testDeepLinkOpensWord)"
+        required: false
+        default: "WordsUITests"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui-tests:
+    name: UI tests
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      SCHEME: Words
+      SIMULATOR: iPhone 17
+      ONLY: ${{ inputs.only || 'WordsUITests' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Ensure xcbeautify
+        run: command -v xcbeautify >/dev/null || brew install xcbeautify
+
+      - name: Boot simulator
+        run: xcrun simctl bootstatus "$SIMULATOR" -b || true
+
+      - name: Run UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Words.xcodeproj \
+            -scheme "$SCHEME" \
+            -destination "platform=iOS Simulator,name=$SIMULATOR" \
+            -only-testing:"$ONLY" \
+            -resultBundlePath UITestResults.xcresult \
+            -retry-tests-on-failure \
+            -test-iterations 3 \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: Upload result bundle
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-test-results
+          path: UITestResults.xcresult
+          if-no-files-found: ignore
