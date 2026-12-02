@@ -50,12 +50,18 @@ public struct Catalog: Codable, Sendable, Hashable {
             version: catalog.version,
             generated: catalog.generated,
             attribution: catalog.attribution,
-            dictionaries: catalog.dictionaries.filter { entry in
-                FormatRegistry.format(entry.format) != nil
-                    && DictionaryID(entry.id).isInstallable
-                    && entry.url.scheme?.lowercased() == "https"
-                    && entry.url.host(percentEncoded: false)?.isEmpty == false
-                    && seenIDs.insert(entry.id).inserted
+            dictionaries: catalog.dictionaries.compactMap { entry in
+                guard FormatRegistry.format(entry.format) != nil,
+                      DictionaryID(entry.id).isInstallable,
+                      entry.url.scheme?.lowercased() == "https",
+                      entry.url.host(percentEncoded: false)?.isEmpty == false,
+                      seenIDs.insert(entry.id).inserted
+                else { return nil }
+                // A negative size or word count is bad data, so it's treated as unknown.
+                var entry = entry
+                if let size = entry.size, size < 0 { entry.size = nil }
+                if let entries = entry.entries, entries < 0 { entry.entries = nil }
+                return entry
             }
         )
     }
