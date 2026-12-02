@@ -50,16 +50,16 @@ private struct RecommendedStarter: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             Group {
-                if case let .inProgress(phase) = library.state(for: entry) {
-                    InstallStatusLabel(phase: phase)
-                } else {
-                    GetButton(entry: entry) {
-                        Text("Get")
-                            .frame(maxWidth: .infinity)
+                switch library.state(for: entry) {
+                case .inProgress(.failed(let message)):
+                    VStack(alignment: .leading, spacing: 12) {
+                        InstallStatusLabel(phase: .failed(message))
+                        getButton("Retry", accessibilityLabel: "Retry \(entry.name)")
                     }
-                    .capsuleButtonStyle(prominent: true)
-                    .accessibilityLabel("Get \(entry.name)")
-                    .accessibilityIdentifier("empty.getStarter")
+                case let .inProgress(phase):
+                    InstallStatusLabel(phase: phase, waitsForWiFi: waitsForWiFi)
+                case .notInstalled, .installed:
+                    getButton("Get", accessibilityLabel: "Get \(entry.name)")
                 }
             }
             .padding(.top, 12)
@@ -68,5 +68,19 @@ private struct RecommendedStarter: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 24))
         .containerRelativeFrame(.horizontal) { width, _ in min(width - 48, 400) }
+    }
+
+    private var waitsForWiFi: Bool {
+        library.installs.first { $0.id == entry.id }?.waitsForWiFi ?? false
+    }
+
+    private func getButton(_ title: LocalizedStringKey, accessibilityLabel: LocalizedStringKey) -> some View {
+        GetButton(entry: entry) {
+            Text(title)
+                .frame(maxWidth: .infinity)
+        }
+        .capsuleButtonStyle(prominent: true)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityIdentifier("empty.getStarter")
     }
 }

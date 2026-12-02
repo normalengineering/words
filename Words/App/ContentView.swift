@@ -7,7 +7,7 @@ struct ContentView: View {
     var body: some View {
         tabs
             .minimizesTabBarOnScroll()
-            .installProgressAccessory(library.installs)
+            .installProgressAccessory(library.installs.filter(\.isActive))
             .sheet(item: $navigation.presentedLookup) { target in
                 LookupSheet(word: target.word)
             }

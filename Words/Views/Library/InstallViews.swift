@@ -80,7 +80,8 @@ struct InstallStatusLabel: View {
     }
 }
 
-/// Shown above the tab bar while dictionaries install (iOS 26.1+).
+/// Shown above the tab bar while dictionaries install (iOS 26.1+). Takes only active installs:
+/// failed ones wait in the Library list, with Retry.
 struct InstallAccessoryView: View {
     @Environment(NavigationCoordinator.self) private var navigation
     let installs: [LibraryService.Install]
@@ -114,6 +115,11 @@ struct InstallAccessoryView: View {
 }
 
 extension LibraryService.Install {
+    /// Downloading or installing, not failed.
+    var isActive: Bool {
+        if case .failed = phase { false } else { true }
+    }
+
     var fraction: Double? {
         switch phase {
         case let .downloading(fraction), let .installing(fraction): fraction

@@ -21,7 +21,6 @@ struct CatalogView: View {
                     }
                 }
             }
-            .removalUndoBanner()
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Language or Dictionary")
             .navigationTitle("Get Dictionaries")
             .navigationBarTitleDisplayMode(.inline)
@@ -32,6 +31,8 @@ struct CatalogView: View {
             }
             .task { await catalog.refreshIfNeeded() }
         }
+        // On the stack, so Undo shows over the Wiktionary and language lists too.
+        .removalUndoBanner()
     }
 
     @ViewBuilder

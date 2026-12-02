@@ -27,7 +27,7 @@ struct GetButton<Label: View>: View {
             .alert("Not Enough Storage", isPresented: $isShowingNoRoom) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("“\(entry.name)” needs about \(size(entry.size.map { $0 * 3 })) of free space. Delete dictionaries or other files, then try again.")
+                Text("“\(entry.name)” needs about \(size(library.requiredSpace(for: entry))) of free space. Delete dictionaries or other files, then try again.")
             }
     }
 
