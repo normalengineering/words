@@ -23,14 +23,13 @@ final class ActionViewController: UIViewController {
 
     private static func selectedText(from items: [NSExtensionItem]) async -> String {
         for item in items {
-            if let text = item.attributedContentText?.string,
-               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if let text = item.attributedContentText?.string, isUsable(text) {
                 return text
             }
             for provider in item.attachments ?? [] where provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
                 if let loaded = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier),
                    let text = extractText(from: loaded),
-                   !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                   isUsable(text) {
                     return text
                 }
             }
@@ -38,9 +37,13 @@ final class ActionViewController: UIViewController {
         return ""
     }
 
-    /// A selection to look up is a word or phrase, so larger shared text and files are skipped
-    /// rather than read into memory.
+    /// A selection to look up is a word or phrase, so larger shared text is skipped, and larger
+    /// files aren't read into memory.
     private static let maxTextBytes = 64 * 1024
+
+    private static func isUsable(_ text: String) -> Bool {
+        text.utf8.count <= maxTextBytes && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     private static func extractText(from item: any NSSecureCoding) -> String? {
         if let string = item as? String { return string }
