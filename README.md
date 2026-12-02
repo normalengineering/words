@@ -83,6 +83,10 @@ CI runs the DictKit and app unit tests on pull requests and on `main`. The UI te
 
 The app also downloads the catalog from this repository's `main` branch, so new dictionaries appear without an app update.
 
+## Contributing
+
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](.github/CONTRIBUTING.md), and report security issues privately as described in [SECURITY.md](.github/SECURITY.md).
+
 ## License
 
-MIT. Dictionaries are downloaded from their publishers and keep their own licenses, shown in each dictionary's details.
+MIT. Words uses [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT), credited in Settings → Acknowledgements. Dictionaries are downloaded from their publishers and keep their own licenses, shown in each dictionary's details.

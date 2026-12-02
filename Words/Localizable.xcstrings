@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "“%@” needs about %@ of free space. Delete dictionaries or other files, then try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” needs about %2$@ of free space. Delete dictionaries or other files, then try again."
+          }
+        }
+      }
+    },
     "%@ used · %@ available" : {
       "localizations" : {
         "en" : {
@@ -11,7 +21,6 @@
         }
       }
     },
-    "%@. Undo available." : {},
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -22,7 +31,12 @@
         }
       }
     },
-    "%lld Files" : {},
+    "%@. Undo available." : {
+
+    },
+    "%lld Files" : {
+
+    },
     "%lld words" : {
       "localizations" : {
         "en" : {
@@ -45,135 +59,399 @@
         }
       }
     },
-    "About" : {},
-    "Alternate Forms" : {},
-    "Author" : {},
-    "Based on your device languages." : {},
-    "Browse Dictionaries" : {},
-    "Building index" : {},
-    "Building index %@" : {},
-    "Building index…" : {},
-    "Cancel" : {},
-    "Check the spelling, or look it up online." : {},
-    "Clear" : {},
-    "Clear History" : {},
-    "Clear Text" : {},
-    "Clear all history?" : {},
-    "Contact Us" : {},
-    "Copy Definition" : {},
-    "Copy Word" : {},
-    "Couldn't Clear History" : {},
-    "Date" : {},
-    "Details" : {},
-    "Details for %@" : {},
-    "Dictionaries" : {},
-    "Dictionaries Are Off" : {},
-    "Dictionaries that are off stay installed but aren't searched." : {},
-    "Dictionary Removed" : {},
-    "Dismiss" : {},
-    "Download Now" : {},
-    "Download Wiktionary and other free dictionaries, or import your own StarDict dictionaries." : {},
-    "Download on Wi‑Fi" : {},
-    "Download “%@”?" : {},
-    "Downloading %@" : {},
-    "Downloading…" : {},
-    "Files App" : {},
-    "Filter" : {},
-    "Frees %@. You can undo right after." : {},
-    "From %@" : {},
-    "Get" : {},
-    "Get %@" : {},
-    "Get Definition" : {},
-    "Get Dictionaries" : {},
-    "Get More Dictionaries" : {},
-    "Get the definition of ${word}" : {},
-    "Hide for Today" : {},
-    "History" : {},
-    "History Is Off" : {},
-    "I couldn't find “%@” in your dictionaries." : {},
-    "Import from Files" : {},
-    "Imports StarDict dictionaries (.ifo, .idx, .dict.dz) as files, folders, or .zip, .tar.gz and .tar.xz archives. You can also drop them into this app's folder in the Files app." : {},
-    "Installed" : {},
-    "Installing" : {},
-    "Installing %lld Dictionaries" : {},
-    "Keep History" : {},
-    "Language" : {},
-    "Language or Dictionary" : {},
-    "Languages" : {},
-    "Library" : {},
-    "License" : {},
-    "Look Up Word" : {},
-    "Look Up a Word" : {},
-    "Look Up “%@”" : {},
-    "Look up ${word}" : {},
-    "More" : {},
-    "No Dictionaries" : {},
-    "No History" : {},
-    "No Results for “%@”" : {},
-    "No Saved Words" : {},
-    "No accounts. No analytics. No tracking. Your dictionaries, history and saved words stay on this device. The only network requests are the dictionary list, the downloads you start and the pages you open, like Wiktionary." : {},
-    "None of your dictionaries have this word." : {},
-    "Not Enough Storage" : {},
-    "OK" : {},
-    "Open Library" : {},
-    "Opens a word in your dictionaries." : {},
-    "Opens the full entry" : {},
-    "Other" : {},
-    "Pronounce" : {},
-    "Recent" : {},
-    "Recommended" : {},
-    "Remove" : {},
-    "Remove Dictionary" : {},
-    "Remove Download" : {},
-    "Remove from Saved" : {},
-    "Removed %lld Dictionaries" : {},
-    "Removed “%@”" : {},
-    "Results appear as you type." : {},
-    "Results appear in this order. Touch and hold to drag, or tap Edit." : {},
-    "Results from %@ appear as you type." : {},
-    "Results from your %lld dictionaries appear as you type." : {},
-    "Retry" : {},
-    "Retry %@" : {},
-    "Returns the definition of a word from your first dictionary that has it." : {},
-    "Save" : {},
-    "Saved" : {},
-    "Saved Words" : {},
-    "Search" : {},
-    "Search %lld Dictionaries" : {},
-    "Search Wiktionary" : {},
-    "See All" : {},
-    "Settings" : {},
-    "Share" : {},
-    "Show" : {},
-    "Show Keyboard on Launch" : {},
-    "Shows the option to remove this dictionary" : {},
-    "Shuffle" : {},
-    "Size" : {},
-    "Source" : {},
-    "Source Code" : {},
-    "Stop Download" : {},
-    "Suggested for You" : {},
-    "Tap %@ on any word to keep it here." : {},
-    "The free dictionary anyone can edit, in dozens of languages." : {},
-    "This is a %@ download and Low Data Mode is on." : {},
-    "This is a %@ download over cellular." : {},
-    "Today" : {},
-    "Turn Off" : {},
-    "Turn Off Word of the Day" : {},
-    "Turn On" : {},
-    "Turn On History" : {},
-    "Turn on a dictionary in Library to search it." : {},
-    "Turn on history to see the words you look up here." : {},
-    "Undo" : {},
-    "Use %@" : {},
-    "Use in Search" : {},
-    "Version" : {},
-    "Waiting for Wi‑Fi" : {},
-    "Website" : {},
-    "Which word?" : {},
-    "Wiktionary" : {},
-    "Word" : {},
-    "Word of the Day" : {},
+    "About" : {
+
+    },
+    "Acknowledgements" : {
+
+    },
+    "Alternate Forms" : {
+
+    },
+    "Author" : {
+
+    },
+    "Based on your device languages." : {
+
+    },
+    "Browse Dictionaries" : {
+
+    },
+    "Building index" : {
+
+    },
+    "Building index %@" : {
+
+    },
+    "Building index…" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Check the spelling, or look it up online." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear all history?" : {
+
+    },
+    "Clear History" : {
+
+    },
+    "Clear Text" : {
+
+    },
+    "Contact Us" : {
+
+    },
+    "Copy Definition" : {
+
+    },
+    "Copy Word" : {
+
+    },
+    "Couldn't Clear History" : {
+
+    },
+    "Date" : {
+
+    },
+    "Details" : {
+
+    },
+    "Details for %@" : {
+
+    },
+    "Dictionaries" : {
+
+    },
+    "Dictionaries Are Off" : {
+
+    },
+    "Dictionaries that are off stay installed but aren't searched." : {
+
+    },
+    "Dictionary Removed" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Download “%@”?" : {
+
+    },
+    "Download Now" : {
+
+    },
+    "Download on Wi‑Fi" : {
+
+    },
+    "Download Wiktionary and other free dictionaries, or import your own StarDict dictionaries." : {
+
+    },
+    "Downloading %@" : {
+
+    },
+    "Downloading…" : {
+
+    },
+    "Files App" : {
+
+    },
+    "Filter" : {
+
+    },
+    "Frees %@. You can undo right after." : {
+
+    },
+    "From %@" : {
+
+    },
+    "Get" : {
+
+    },
+    "Get %@" : {
+
+    },
+    "Get Definition" : {
+
+    },
+    "Get Dictionaries" : {
+
+    },
+    "Get More Dictionaries" : {
+
+    },
+    "Get the definition of ${word}" : {
+
+    },
+    "Hide for Today" : {
+
+    },
+    "History" : {
+
+    },
+    "History Is Off" : {
+
+    },
+    "I couldn't find “%@” in your dictionaries." : {
+
+    },
+    "Import from Files" : {
+
+    },
+    "Imports StarDict dictionaries (.ifo, .idx, .dict.dz) as files, folders, or .zip, .tar.gz and .tar.xz archives. You can also drop them into this app's folder in the Files app." : {
+
+    },
+    "Installed" : {
+
+    },
+    "Installing" : {
+
+    },
+    "Installing %lld Dictionaries" : {
+
+    },
+    "Keep History" : {
+
+    },
+    "Language" : {
+
+    },
+    "Language or Dictionary" : {
+
+    },
+    "Languages" : {
+
+    },
+    "large" : {
+
+    },
+    "Library" : {
+
+    },
+    "License" : {
+
+    },
+    "Look Up “%@”" : {
+
+    },
+    "Look up ${word}" : {
+
+    },
+    "Look Up a Word" : {
+
+    },
+    "Look Up Word" : {
+
+    },
+    "More" : {
+
+    },
+    "No accounts. No analytics. No tracking. Your dictionaries, history and saved words stay on this device. The only network requests are the dictionary list, the downloads you start and the pages you open, like Wiktionary." : {
+
+    },
+    "No Dictionaries" : {
+
+    },
+    "No History" : {
+
+    },
+    "No Results for “%@”" : {
+
+    },
+    "No Saved Words" : {
+
+    },
+    "None of your dictionaries have this word." : {
+
+    },
+    "Not Enough Storage" : {
+
+    },
+    "OK" : {
+
+    },
+    "Open Library" : {
+
+    },
+    "Opens a word in your dictionaries." : {
+
+    },
+    "Opens the full entry" : {
+
+    },
+    "Other" : {
+
+    },
+    "Pronounce" : {
+
+    },
+    "Recent" : {
+
+    },
+    "Recommended" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove Dictionary" : {
+
+    },
+    "Remove Download" : {
+
+    },
+    "Remove from Saved" : {
+
+    },
+    "Removed “%@”" : {
+
+    },
+    "Removed %lld Dictionaries" : {
+
+    },
+    "Results appear as you type." : {
+
+    },
+    "Results appear in this order. Touch and hold to drag, or tap Edit." : {
+
+    },
+    "Results from %@ appear as you type." : {
+
+    },
+    "Results from your %lld dictionaries appear as you type." : {
+
+    },
+    "Retry" : {
+
+    },
+    "Retry %@" : {
+
+    },
+    "Returns the definition of a word from your first dictionary that has it." : {
+
+    },
+    "Save" : {
+
+    },
+    "Saved" : {
+
+    },
+    "Saved Words" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search %lld Dictionaries" : {
+
+    },
+    "Search Wiktionary" : {
+
+    },
+    "See All" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share" : {
+
+    },
+    "Show" : {
+
+    },
+    "Show Keyboard on Launch" : {
+
+    },
+    "Shows the option to remove this dictionary" : {
+
+    },
+    "Shuffle" : {
+
+    },
+    "Size" : {
+
+    },
+    "Source" : {
+
+    },
+    "Source Code" : {
+
+    },
+    "Stop Download" : {
+
+    },
+    "Suggested for You" : {
+
+    },
+    "Tap %@ on any word to keep it here." : {
+
+    },
+    "The free dictionary anyone can edit, in dozens of languages." : {
+
+    },
+    "This is a %@ download and Low Data Mode is on." : {
+
+    },
+    "This is a %@ download over cellular." : {
+
+    },
+    "Today" : {
+
+    },
+    "Turn Off" : {
+
+    },
+    "Turn Off Word of the Day" : {
+
+    },
+    "Turn On" : {
+
+    },
+    "Turn on a dictionary in Library to search it." : {
+
+    },
+    "Turn On History" : {
+
+    },
+    "Turn on history to see the words you look up here." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Use %@" : {
+
+    },
+    "Use in Search" : {
+
+    },
+    "Version" : {
+
+    },
+    "Waiting for Wi‑Fi" : {
+
+    },
+    "Website" : {
+
+    },
+    "Which word?" : {
+
+    },
+    "Wiktionary" : {
+
+    },
+    "Word" : {
+
+    },
+    "Word of the Day" : {
+
+    },
     "Word of the Day: %@. %@" : {
       "localizations" : {
         "en" : {
@@ -184,20 +462,17 @@
         }
       }
     },
-    "Words" : {},
-    "Words you look up appear here." : {},
-    "Yesterday" : {},
-    "You don't have any dictionaries turned on yet." : {},
-    "large" : {},
-    "“%@” needs about %@ of free space. Delete dictionaries or other files, then try again." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "“%1$@” needs about %2$@ of free space. Delete dictionaries or other files, then try again."
-          }
-        }
-      }
+    "Words" : {
+
+    },
+    "Words you look up appear here." : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "You don't have any dictionaries turned on yet." : {
+
     }
   },
   "version" : "1.1"
