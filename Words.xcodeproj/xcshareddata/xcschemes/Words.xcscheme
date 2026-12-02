@@ -39,6 +39,17 @@
                ReferencedContainer = "container:Words.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "4E4400000000000000000007"
+               BuildableName = "WordsUITests.xctest"
+               BlueprintName = "WordsUITests"
+               ReferencedContainer = "container:Words.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

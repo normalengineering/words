@@ -14,9 +14,14 @@ struct WordsApp: App {
     let services = AppServices()
 
     init() {
+        if UITestSupport.isActive, let bundleID = Bundle.main.bundleIdentifier {
+            // Each UI test starts from default settings; launch arguments still override them.
+            UserDefaults.standard.removePersistentDomain(forName: bundleID)
+        }
         let schema = Schema([HistoryEntry.self, SavedWord.self])
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: UITestSupport.isActive)
         do {
-            modelContainer = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema))
+            modelContainer = try ModelContainer(for: schema, configurations: configuration)
         } catch {
             // Rather than crash, run without History and Saved for this launch. The store on disk
             // is left alone so nothing is lost. An in-memory store with the same schema only fails
