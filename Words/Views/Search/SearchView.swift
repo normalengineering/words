@@ -39,6 +39,7 @@ struct SearchView: View {
                     .frame(maxHeight: .infinity)
             }
             .navigationTitle("Search")
+            .settingsToolbar()
             .lookupDestination(path: $navigation.searchPath)
         }
         // Re-runs when the query changes or the dictionaries do (installed, reordered, turned off).
