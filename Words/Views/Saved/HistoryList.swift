@@ -122,11 +122,19 @@ struct ClearHistoryButton: View {
     }
 
     private func clearHistory() {
+        // Save other pending changes first (a word just saved or deleted), so a failed clear
+        // rolls back only the history deletion.
+        do {
+            try modelContext.save()
+        } catch {
+            errorMessage = error.localizedDescription
+            return
+        }
         do {
             try modelContext.delete(model: HistoryEntry.self)
             try modelContext.save()
         } catch {
-            // Undo pending deletions so the list matches the store and ClearHistoryButton stays
+            // Undo the deletion so the list matches the store and ClearHistoryButton stays
             // mounted to show this alert.
             modelContext.rollback()
             errorMessage = error.localizedDescription

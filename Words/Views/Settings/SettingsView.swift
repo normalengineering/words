@@ -33,7 +33,7 @@ struct SettingsView: View {
                 }
 
                 Section {} footer: {
-                    Text("No accounts. No analytics. No tracking. Your dictionaries, history and saved words stay on this device. The only network requests are the dictionary list and the downloads you start.")
+                    Text("No accounts. No analytics. No tracking. Your dictionaries, history and saved words stay on this device. The only network requests are the dictionary list, the downloads you start and the pages you open, like Wiktionary.")
                 }
             }
             .navigationTitle("Settings")
