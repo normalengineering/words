@@ -89,4 +89,4 @@ Issues and pull requests are welcome. Start with [CONTRIBUTING.md](.github/CONTR
 
 ## License
 
-MIT. Words uses [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT), credited in Settings → Acknowledgements. Dictionaries are downloaded from their publishers and keep their own licenses, shown in each dictionary's details.
+MIT. Words uses [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) (MIT), whose license ships in the app bundle. Dictionaries are downloaded from their publishers and keep their own licenses, shown in each dictionary's details.

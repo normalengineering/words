@@ -2,7 +2,7 @@
 
 Words is an offline dictionary for iPhone and iPad, in SwiftUI and SwiftData. It reads
 StarDict dictionaries through `DictKit`, a Swift package in this repo. Its only
-third-party dependency is ZIPFoundation, listed in Settings → Acknowledgements.
+third-party dependency is ZIPFoundation, whose license ships in the app bundle.
 
 ## Targets
 - `Words`: the app
