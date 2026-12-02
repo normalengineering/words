@@ -29,6 +29,11 @@ struct SettingsView: View {
                     Link(destination: AppLinks.contact) {
                         Label("Contact Us", systemImage: "envelope")
                     }
+                    NavigationLink {
+                        AcknowledgementsView()
+                    } label: {
+                        Label("Acknowledgements", systemImage: "doc.text")
+                    }
                     LabeledContent("Version", value: version)
                 }
 
