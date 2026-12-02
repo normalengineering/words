@@ -78,3 +78,17 @@ struct LookUpAction {
 extension EnvironmentValues {
     @Entry var lookUp = LookUpAction { _ in }
 }
+
+extension View {
+    /// Makes this stack handle `lookUp` and show `EntryView` for pushed words.
+    func lookupDestination(path: Binding<[LookupTarget]>) -> some View {
+        let lookUp = LookUpAction { word in
+            path.wrappedValue.append(LookupTarget(word: word))
+        }
+        return navigationDestination(for: LookupTarget.self) { target in
+            EntryView(word: target.word)
+                .environment(\.lookUp, lookUp)
+        }
+        .environment(\.lookUp, lookUp)
+    }
+}
