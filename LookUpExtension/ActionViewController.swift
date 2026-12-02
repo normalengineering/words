@@ -49,14 +49,19 @@ final class ActionViewController: UIViewController {
         if let string = item as? String { return string }
         if let attributed = item as? NSAttributedString { return attributed.string }
         if let data = item as? Data {
-            guard data.count <= maxTextBytes else { return nil }
-            return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16)
+            return decode(data)
         }
         if let url = item as? URL, url.isFileURL {
-            guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
-                  size <= maxTextBytes else { return nil }
-            return try? String(contentsOf: url, encoding: .utf8)
+            // Reads one byte past the limit, so a larger file is caught without reading it all.
+            guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+            defer { try? handle.close() }
+            return (try? handle.read(upToCount: maxTextBytes + 1)).flatMap(decode)
         }
         return nil
+    }
+
+    private static func decode(_ data: Data) -> String? {
+        guard data.count <= maxTextBytes else { return nil }
+        return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16)
     }
 }
