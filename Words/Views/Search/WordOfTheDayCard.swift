@@ -19,14 +19,6 @@ struct WordOfTheDayCard: View {
     @Query private var saved: [SavedWord]
     private let pronouncer = Pronouncer.shared
 
-    /// "2026-11-12" for today, in the user's calendar.
-    static var todayKey: String { dayKey(for: .now) }
-
-    static func dayKey(for date: Date) -> String {
-        let day = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
-    }
-
     private var isSaved: Bool { saved.contains { $0.word == word.word } }
     private var canPronounce: Bool { pronouncer.canPronounce(language: word.languages.from) }
 
@@ -143,7 +135,7 @@ struct WordOfTheDayCard: View {
     @ViewBuilder
     private var hideButtons: some View {
         Button {
-            hiddenDay = Self.todayKey
+            hiddenDay = WordOfTheDayState.todayKey
         } label: {
             Label("Hide for Today", systemImage: "eye.slash")
         }

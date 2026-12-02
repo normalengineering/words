@@ -1,6 +1,7 @@
 import DictKit
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 struct SearchView: View {
     @Environment(LibraryService.self) private var library
@@ -8,8 +9,8 @@ struct SearchView: View {
     @AppStorage(AppSettings.showsKeyboardOnLaunch) private var showsKeyboardOnLaunch = false
     @AppStorage(AppSettings.showsWordOfTheDay) private var showsWordOfTheDay = true
     @AppStorage(AppSettings.wordOfTheDayHiddenDay) private var hiddenDay = ""
-    @AppStorage(AppSettings.wordOfTheDayVariant) private var shuffledVariant = 0
-    @AppStorage(AppSettings.wordOfTheDayVariantDay) private var shuffledDay = ""
+    @AppStorage(WordOfTheDayState.variantKey, store: WordOfTheDayState.defaults) private var shuffledVariant = 0
+    @AppStorage(WordOfTheDayState.variantDayKey, store: WordOfTheDayState.defaults) private var shuffledDay = ""
     @State private var model = SearchModel()
     @State private var webLink: WebLink?
     @State private var hasFocusedOnLaunch = false
@@ -150,26 +151,19 @@ struct SearchView: View {
 
     /// Word of the Day is on and wasn't hidden for today.
     private var isWordOfTheDayShown: Bool {
-        showsWordOfTheDay && hiddenDay != WordOfTheDayCard.todayKey
+        showsWordOfTheDay && hiddenDay != WordOfTheDayState.todayKey
     }
 
     /// Today's shuffle of Word of the Day. A shuffle from an earlier day doesn't carry over.
     private var wordOfTheDayVariant: Int {
-        shuffledDay == WordOfTheDayCard.todayKey ? shuffledVariant : 0
+        shuffledDay == WordOfTheDayState.todayKey ? shuffledVariant : 0
     }
 
     /// Moves to the next word for today. Storing the variant, not the word, reloads it through
-    /// the Word of the Day task, so it's the same word after a relaunch. The day is fixed before
-    /// the lookup, so a shuffle that finishes after midnight is saved for the day it was picked
-    /// for and doesn't carry into the new day.
+    /// the Word of the Day task, so it's the same word after a relaunch and in the widget.
     private func shuffleWordOfTheDay() async {
-        let date = Date.now
-        let day = WordOfTheDayCard.dayKey(for: date)
-        let variant = shuffledDay == day ? shuffledVariant : 0
-        guard let next = await library.engine.nextWordOfTheDay(on: date, after: variant, excluding: wordOfTheDay?.word)
-        else { return }
-        shuffledDay = day
-        shuffledVariant = next.variant
+        await WordOfTheDayState.shuffle(using: library.engine, from: wordOfTheDay?.word)
+        WidgetCenter.shared.reloadTimelines(ofKind: WordOfTheDayState.widgetKind)
     }
 
     private func submit() {

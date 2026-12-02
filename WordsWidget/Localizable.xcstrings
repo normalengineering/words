@@ -1,0 +1,20 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A new word every day from your top dictionary." : {},
+    "Add or turn on a dictionary to get a new word every day." : {},
+    "Add or turn on a dictionary." : {},
+    "Finding something good without looking for it." : {
+      "comment" : "Sample definition in the widget gallery"
+    },
+    "From %@" : {},
+    "No Dictionaries" : {},
+    "Shuffle" : {},
+    "Shuffle Word of the Day" : {},
+    "Word of the Day" : {},
+    "serendipity" : {
+      "comment" : "Sample word in the widget gallery"
+    }
+  },
+  "version" : "1.1"
+}

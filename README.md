@@ -14,7 +14,7 @@ Get Dictionaries lists about 1,100 free dictionaries in over 300 languages: Wikt
 
 ### Word of the Day
 
-A word from your top dictionary each day, at the top of Search, with its pronunciation and a short definition. Tap it to read the entry, or save or share it right from the card. Shuffle for another word, hide it for the day, or turn it off in Settings.
+A word from your top dictionary each day, at the top of Search, with its pronunciation and a short definition. Tap it to read the entry, or save or share it right from the card. Shuffle for another word, hide it for the day, or turn it off in Settings. The widget shows the same word on the Home Screen, the Lock Screen and in StandBy, with Shuffle on the larger sizes.
 
 ### Saved and History
 
@@ -47,7 +47,8 @@ No accounts. No analytics. No tracking. Dictionaries, history and saved words st
 | `DictKit/` | Swift package with no UI code: StarDict reader, dictzip, archive extraction (ZIPFoundation for zip), SQLite headword index, search engine, HTML rendering. `DictKitUI` holds the views the app and the Look Up extension share: the entry page, its web view and pronunciation. |
 | `Words/` | The SwiftUI app. |
 | `LookUpExtension/` | The share-sheet Look Up action. It reads the same library through the App Group. |
-| `Shared/` | Code compiled into both the app and the extension. |
+| `WordsWidget/` | The Word of the Day widget. It reads the same library and shuffle through the App Group. |
+| `Shared/` | Code compiled into the app and its extensions. |
 | `WordsTests/`, `WordsUITests/` | App unit tests, and UI tests that run against a seeded test dictionary (`-uitest`). |
 | `scripts/build_catalog.py` | Builds `Words/Resources/catalog.json` from FreeDict, WikDict, reader.dict and Vuizur's Wiktionary dictionaries. |
 
