@@ -1,0 +1,52 @@
+import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
+
+/// "Look Up" in the share sheet: select a word in any app, tap Share → Look Up.
+final class ActionViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let context = extensionContext
+        Task { [weak self] in
+            let text = await Self.selectedText(from: context?.inputItems as? [NSExtensionItem] ?? [])
+            guard let self, !Task.isCancelled else { return }
+            let host = UIHostingController(rootView: LookUpView(initialText: text) {
+                context?.completeRequest(returningItems: nil)
+            })
+            addChild(host)
+            host.view.frame = view.bounds
+            host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            view.addSubview(host.view)
+            host.didMove(toParent: self)
+        }
+    }
+
+    private static func selectedText(from items: [NSExtensionItem]) async -> String {
+        for item in items {
+            if let text = item.attributedContentText?.string,
+               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return text
+            }
+            for provider in item.attachments ?? [] where provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
+                if let loaded = try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier),
+                   let text = extractText(from: loaded),
+                   !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    return text
+                }
+            }
+        }
+        return ""
+    }
+
+    private static func extractText(from item: any NSSecureCoding) -> String? {
+        if let string = item as? String { return string }
+        if let attributed = item as? NSAttributedString { return attributed.string }
+        if let data = item as? Data {
+            return String(data: data, encoding: .utf8) ?? String(data: data, encoding: .utf16)
+        }
+        if let url = item as? URL, url.isFileURL {
+            return try? String(contentsOf: url, encoding: .utf8)
+        }
+        return nil
+    }
+}

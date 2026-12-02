@@ -1,0 +1,11 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Dictionaries Are Off" : {},
+    "Download Wiktionary or import dictionaries in the app." : {},
+    "No Dictionaries" : {},
+    "Pronounce" : {},
+    "Turn on a dictionary in the app's Library to search it." : {}
+  },
+  "version" : "1.1"
+}
