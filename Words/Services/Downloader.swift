@@ -66,14 +66,17 @@ final class BackgroundDownloader: NSObject, Downloading {
             request.allowsConstrainedNetworkAccess = allowsCellular
             return request
         }()
+        // Created now rather than in the `getAllTasks` callback, so a `cancel(id:)` called right
+        // after this always finds it.
+        let task = session.downloadTask(with: request)
+        task.taskDescription = Self.encode(id: id, context: context)
+        task.resume()
         session.getAllTasks { tasks in
-            // One download per dictionary: drop any earlier attempt that's still running.
-            for task in tasks where Self.decode(task.taskDescription)?.id == id {
-                task.cancel()
+            // One download per dictionary: drop any earlier attempt that's still running. Task
+            // identifiers increase, so a later `start` for the same dictionary is left alone.
+            for other in tasks where other.taskIdentifier < task.taskIdentifier && Self.decode(other.taskDescription)?.id == id {
+                other.cancel()
             }
-            let task = session.downloadTask(with: request)
-            task.taskDescription = Self.encode(id: id, context: context)
-            task.resume()
         }
     }
 
@@ -110,8 +113,11 @@ final class BackgroundDownloader: NSObject, Downloading {
     }
 
     func activeDownloads() async -> [(id: String, context: String)] {
+        // Newest first: if the app was killed before a replaced attempt was cancelled, the
+        // caller keeps the first one per dictionary, which should be the replacement.
         await session.allTasks
             .filter { $0.state == .running || $0.state == .suspended }
+            .sorted { $0.taskIdentifier > $1.taskIdentifier }
             .compactMap { Self.decode($0.taskDescription) }
     }
 

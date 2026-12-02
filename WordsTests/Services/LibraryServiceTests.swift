@@ -442,6 +442,25 @@ struct LibraryServiceTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1))) func replacedDownloadLeftRunningAfterRelaunchNeverInstalls() async throws {
+        try await withHarness { harness in
+            let entry = CatalogEntry.fixture()
+            let replacement = DownloadContext(entry: entry, attempt: UUID(), waitsForWiFi: false).encoded
+            let replaced = DownloadContext(entry: entry, attempt: UUID(), waitsForWiFi: false).encoded
+            harness.downloader.active = [(entry.id, replacement), (entry.id, replaced)]
+            await harness.service.start()
+
+            harness.downloader.finish(entry.id, file: try harness.makeFixtureTar(), context: replacement)
+            #expect(await waitUntil { harness.service.dictionaries.count == 1 && harness.service.installs.isEmpty })
+
+            let late = try harness.makeFixtureTar()
+            harness.downloader.finish(entry.id, file: late, context: replaced)
+            #expect(harness.service.installs.isEmpty)
+            #expect(!FileManager.default.fileExists(atPath: late.path))
+            #expect(harness.service.dictionaries.count == 1)
+        }
+    }
+
     @Test func engineRevisionAdvancesAfterEngineUpdates() async throws {
         try await withHarness { harness in
             #expect(harness.service.engineRevision == 0)
