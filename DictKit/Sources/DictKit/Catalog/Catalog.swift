@@ -6,16 +6,25 @@ public struct Catalog: Codable, Sendable, Hashable {
     public var generated: String?
     public var attribution: String?
     public var dictionaries: [CatalogEntry]
+    /// English names by language code, for codes the device has no name for ("acw" → "Hijazi Arabic").
+    public var languageNames: [String: String]
 
-    public init(version: Int = 1, generated: String? = nil, attribution: String? = nil, dictionaries: [CatalogEntry]) {
+    public init(
+        version: Int = 1,
+        generated: String? = nil,
+        attribution: String? = nil,
+        dictionaries: [CatalogEntry],
+        languageNames: [String: String] = [:]
+    ) {
         self.version = version
         self.generated = generated
         self.attribution = attribution
         self.dictionaries = dictionaries
+        self.languageNames = languageNames
     }
 
     private enum CodingKeys: String, CodingKey {
-        case version, generated, attribution, dictionaries
+        case version, generated, attribution, dictionaries, languageNames
     }
 
     public init(from decoder: any Decoder) throws {
@@ -25,6 +34,8 @@ public struct Catalog: Codable, Sendable, Hashable {
         attribution = try container.decodeIfPresent(String.self, forKey: .attribution)
         // An entry this version can't read, say from a newer catalog, is dropped on its own.
         dictionaries = try container.decode([FailableEntry].self, forKey: .dictionaries).compactMap(\.entry)
+        // Names are a nicety, so a catalog without them, or with a malformed table, still loads.
+        languageNames = (try? container.decodeIfPresent([String: String].self, forKey: .languageNames)) ?? [:]
     }
 
     private struct FailableEntry: Decodable {
@@ -62,7 +73,8 @@ public struct Catalog: Codable, Sendable, Hashable {
                 if let size = entry.size, size < 0 { entry.size = nil }
                 if let entries = entry.entries, entries < 0 { entry.entries = nil }
                 return entry
-            }
+            },
+            languageNames: catalog.languageNames
         )
     }
 }
