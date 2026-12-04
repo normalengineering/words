@@ -18,6 +18,11 @@
         /// `stopSpeaking` can be dropped, so the next word waits for the cancel callback.
         private var pending: AVSpeechUtterance?
         private var isSessionConfigured = false
+        /// Bumped by each `speak`, so a word replaced while the session was activating stays quiet.
+        private var activation = 0
+        /// `setActive` blocks while the audio server reconfigures, so it runs off the main thread.
+        /// A serial queue keeps activations and deactivations in the order they were asked for.
+        private nonisolated static let sessionQueue = DispatchQueue(label: "org.normalengineering.words.pronouncer.session")
         /// `speechVoices()` is slow, and views ask on every render whether a word can be spoken.
         private var voices: [String: AVSpeechSynthesisVoice?] = [:]
 
@@ -69,9 +74,18 @@
                     isSessionConfigured = true
                 }
             }
-            try? session.setActive(true)
             currentUtterance = utterance
-            synthesizer.speak(utterance)
+            activation += 1
+            let activation = activation
+            Self.sessionQueue.async { [weak self] in
+                try? AVAudioSession.sharedInstance().setActive(true)
+                Task { @MainActor in self?.sessionDidActivate(activation) }
+            }
+        }
+
+        private func sessionDidActivate(_ activation: Int) {
+            guard activation == self.activation, let currentUtterance else { return }
+            synthesizer.speak(currentUtterance)
         }
 
         private func didStop(_ finishedID: ObjectIdentifier) {
@@ -87,7 +101,9 @@
                 speak(pending)
             } else if !synthesizer.isSpeaking {
                 // Give music and podcasts their volume back.
-                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+                Self.sessionQueue.async {
+                    try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+                }
             }
         }
 
