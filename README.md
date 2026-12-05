@@ -2,6 +2,34 @@
 
 An offline dictionary for iPhone and iPad. Download Wiktionary and hundreds of other free dictionaries, or bring your own StarDict dictionaries. Open source and privacy-focused. No accounts, subscriptions, paywalls or tracking.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/home-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/screenshots/home-light.webp">
+    <img src=".github/screenshots/home-light.webp" width="18.5%" alt="Search home screen with Word of the Day card">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/search-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/screenshots/search-light.webp">
+    <img src=".github/screenshots/search-light.webp" width="18.5%" alt="Instant search across English and Spanish dictionaries as you type">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/entry-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/screenshots/entry-light.webp">
+    <img src=".github/screenshots/entry-light.webp" width="18.5%" alt="Definition of serendipity with pronunciation, numbered senses, synonyms, usage note and etymology">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/saved-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/screenshots/saved-light.webp">
+    <img src=".github/screenshots/saved-light.webp" width="18.5%" alt="Saved words and history across English, Japanese, Spanish and French">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/library-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset=".github/screenshots/library-light.webp">
+    <img src=".github/screenshots/library-light.webp" width="18.5%" alt="Dictionary library with Wiktionary, JMdict and StarDict import from Files">
+  </picture>
+</p>
+
 ## Features
 
 ### Many dictionaries, one search
