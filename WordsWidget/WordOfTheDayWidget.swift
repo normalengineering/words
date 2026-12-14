@@ -20,6 +20,7 @@ struct WordOfTheDayWidgetView: View {
     let entry: WordOfTheDayEntry
 
     @Environment(\.widgetFamily) private var family
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Group {
@@ -30,7 +31,13 @@ struct WordOfTheDayWidgetView: View {
                 noDictionaries
             }
         }
+        .dynamicTypeSize(...maxDynamicTypeSize)
         .containerBackground(.background, for: .widget)
+    }
+
+    /// Fixed-size widgets can't scroll, so cap Dynamic Type where text would otherwise clip.
+    private var maxDynamicTypeSize: DynamicTypeSize {
+        family == .systemLarge ? .accessibility2 : .accessibility1
     }
 
     @ViewBuilder
@@ -40,8 +47,7 @@ struct WordOfTheDayWidgetView: View {
             Label(word.text, systemImage: "character.book.closed")
         case .accessoryRectangular:
             VStack(alignment: .leading) {
-                Text(word.text)
-                    .font(.headline)
+                headword(word.text, font: .headline)
                     .widgetAccentable()
                 Text(word.summary)
                     .font(.footnote)
@@ -49,34 +55,43 @@ struct WordOfTheDayWidgetView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         default:
             VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    caption
-                    Spacer(minLength: 8)
-                    if family != .systemSmall {
-                        shuffleButton
-                    }
-                }
+                header
                 details(for: word)
                 Spacer(minLength: 0)
                 if family == .systemLarge {
                     Text("From \(word.dictionaryName)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 
+    @ViewBuilder
+    private var header: some View {
+        if family == .systemSmall {
+            caption
+        } else {
+            HStack {
+                caption
+                Spacer(minLength: 8)
+                shuffleButton
+            }
+        }
+    }
+
     /// Like the card in Search: the word in serif, then its pronunciation and a short definition.
     private func details(for word: WordOfTheDayEntry.Word) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(word.text)
-                .font(family == .systemSmall ? .title2.bold() : .title.bold())
-                .fontDesign(.serif)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            if let pronunciation = word.pronunciation {
+            headword(
+                word.text,
+                font: family == .systemSmall ? .title2.bold() : .title.bold(),
+                design: .serif
+            )
+            if let pronunciation = word.pronunciation,
+               family == .systemLarge || !dynamicTypeSize.isAccessibilitySize {
                 Text(pronunciation)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -93,11 +108,26 @@ struct WordOfTheDayWidgetView: View {
         .invalidatableContent()
     }
 
+    /// Keeps the full word on one line across small widgets, Lock Screen and larger text sizes;
+    /// `fixedSize(vertical:)` stops the summary below from squeezing the word down vertically.
+    private func headword(_ text: String, font: Font, design: Font.Design? = nil) -> some View {
+        Text(text)
+            .font(font)
+            .fontDesign(design)
+            .lineLimit(1)
+            .allowsTightening(true)
+            .minimumScaleFactor(0.3)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     private var caption: some View {
         Text("Word of the Day")
             .font((family == .systemSmall ? Font.caption2 : .caption).weight(.semibold))
             .textCase(.uppercase)
             .foregroundStyle(.tint)
+            .lineLimit(1)
+            .allowsTightening(true)
+            .minimumScaleFactor(0.5)
             .widgetAccentable()
     }
 
@@ -120,6 +150,10 @@ struct WordOfTheDayWidgetView: View {
             VStack(alignment: .leading) {
                 Text("Word of the Day")
                     .font(.headline)
+                    .lineLimit(1)
+                    .allowsTightening(true)
+                    .minimumScaleFactor(0.5)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Add or turn on a dictionary.")
                     .font(.footnote)
             }
@@ -130,6 +164,10 @@ struct WordOfTheDayWidgetView: View {
                 Spacer(minLength: 0)
                 Text("No Dictionaries")
                     .font(.headline)
+                    .lineLimit(1)
+                    .allowsTightening(true)
+                    .minimumScaleFactor(0.5)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("Add or turn on a dictionary to get a new word every day.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
