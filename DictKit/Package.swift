@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "DictKit",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17), .macOS(.v15)],
     products: [
         .library(name: "DictKit", targets: ["DictKit"]),
@@ -16,9 +17,14 @@ let package = Package(
         .target(
             name: "DictKit",
             dependencies: [.product(name: "ZIPFoundation", package: "ZIPFoundation")],
+            resources: [.process("Localizable.xcstrings")],
             linkerSettings: [.linkedLibrary("z"), .linkedLibrary("sqlite3")]
         ),
-        .target(name: "DictKitUI", dependencies: ["DictKit"]),
+        .target(
+            name: "DictKitUI",
+            dependencies: ["DictKit"],
+            resources: [.process("Localizable.xcstrings")]
+        ),
         .executableTarget(name: "DictKitCLI", dependencies: ["DictKit"]),
         .testTarget(
             name: "DictKitTests",

@@ -15,7 +15,7 @@
             if #available(iOS 26, *) {
                 Button(role: .close, action: close)
             } else {
-                Button("Done", action: close)
+                Button(action: close) { Text("Done", bundle: .module) }
             }
         }
 
