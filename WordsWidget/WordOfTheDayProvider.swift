@@ -18,7 +18,7 @@ nonisolated struct WordOfTheDayEntry: TimelineEntry {
             text: String(localized: "serendipity", comment: "Sample word in the widget gallery"),
             pronunciation: nil,
             summary: String(localized: "Finding something good without looking for it.", comment: "Sample definition in the widget gallery"),
-            dictionaryName: "Wiktionary"
+            dictionaryName: String(localized: "Wiktionary")
         )
     }
 }

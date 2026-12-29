@@ -220,6 +220,15 @@ final class WordsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Look Up a Word"].waitForExistence(timeout: 3))
     }
 
+    func testWordOfTheDayUsesTheAppLanguage() {
+        launch(["-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA"])
+        let card = app.buttons["wordOfTheDay"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        XCTAssertTrue(card.label.contains("كلمة اليوم"))
+        XCTAssertEqual(app.buttons["wordOfTheDay.save"].label, "حفظ")
+        screenshot("word-of-the-day-ar")
+    }
+
     func testShufflingTheWordOfTheDayShowsAnotherWord() {
         launch(["-showsKeyboardOnLaunch", "NO"])
         let card = app.buttons["wordOfTheDay"]

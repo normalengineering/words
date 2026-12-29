@@ -164,7 +164,7 @@
             super.buildMenu(with: builder)
             guard builder.system == .context else { return }
             let define = UIAction(
-                title: String(localized: "Define"),
+                title: String(localized: "Define", bundle: .module),
                 image: UIImage(systemName: "character.book.closed")
             ) { [weak self] _ in
                 // Allowed with content JavaScript off: app-evaluated scripts still run.

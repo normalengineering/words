@@ -50,7 +50,7 @@ struct CatalogView: View {
 
         Section {
             NavigationLink {
-                CatalogListView(title: "Wiktionary", entries: catalog.wiktionary)
+                CatalogListView(title: String(localized: "Wiktionary"), entries: catalog.wiktionary)
             } label: {
                 LabeledContent {
                     Text(catalog.wiktionary.count.formatted())

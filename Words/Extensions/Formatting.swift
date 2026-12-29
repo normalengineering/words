@@ -9,7 +9,10 @@ extension DictionaryLanguages {
         switch (from.isEmpty, to.isEmpty) {
         case (true, _): return nil
         case (false, true): return from
-        case (false, false): return from == to ? from : "\(from) → \(to)"
+        case (false, false):
+            guard from != to else { return from }
+            let arrow = Locale.current.language.characterDirection == .rightToLeft ? "←" : "→"
+            return "\(from) \(arrow) \(to)"
         }
     }
 
